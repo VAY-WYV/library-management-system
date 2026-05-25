@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Benzersiz başlık (dosya adından farklı) -->
+    <title>Kütüphane - Kitaplarım</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">📚 Kitaplarım</h1>
+
+        <!-- Tüm ödünç geçmişi -->
+        <div id="allMyBooks">
+            <p style="text-align: center; color: #888; padding: 20px;">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Giriş kontrolü
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        onDBReady(function() {
+            // getUserBorrowedBooks() database.js'de:
+            // JOIN ile books ve borrowed_books tablolarını birleştirir
+            // Kullanıcının tüm ödünç geçmişini getirir
+            const books = getUserBorrowedBooks(user.id);
+            const container = document.getElementById('allMyBooks');
+
+            if (books.length === 0) {
+                container.innerHTML = `
+                    <div class="card" style="text-align: center; color: #888; padding: 40px;">
+                        📭 Henüz hiç kitap ödünç almadınız.
+                        <br><br>
+                        <a href="catalog.html" class="btn btn-primary">📚 Kataloğa Göz At</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Tablo görünümü
+            let html = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Kitap Adı</th>
+                                <th>Yazar</th>
+                                <th>Alınma Tarihi</th>
+                                <th>Teslim Tarihi</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            books.forEach((bb, index) => {
+                const borrowDate = formatDate(bb.borrow_date);
+                const dueDate = formatDate(bb.due_date);
+                
+                let status;
+                if (bb.return_date) {
+                    status = '<span style="color: #27ae60; font-weight: 600;">✅ İade Edildi</span>';
+                } else if (isOverdue(bb.due_date)) {
+                    status = '<span style="color: #c0392b; font-weight: 600;">⚠️ Gecikmiş</span>';
+                } else {
+                    status = '<span style="color: #2980b9; font-weight: 600;">📖 Aktif</span>';
+                }
+
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><a href="book-detail.html?id=${bb.book_id}" style="color: var(--deep-blue);">${bb.title}</a></td>
+                        <td>${bb.author}</td>
+                        <td>${borrowDate}</td>
+                        <td>${dueDate}</td>
+                        <td>${status}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+                <p style="text-align: right; font-size: 0.85em; color: #888; margin-top: 10px;">
+                    Toplam: ${books.length} kayıt
+                </p>
+            `;
+
+            container.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

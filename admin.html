@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Benzersiz başlık (dosya adından farklı) -->
+    <title>Kütüphane - Yönetici Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">⚙️ Yönetici Paneli</h1>
+
+        <!-- Admin istatistikleri -->
+        <div class="admin-stats" id="adminStats">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2em; color: var(--deep-blue);" id="statBooks">0</div>
+                <div style="color: var(--terracotta);">Toplam Kitap</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2em; color: var(--deep-blue);" id="statUsers">0</div>
+                <div style="color: var(--terracotta);">Toplam Üye</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2em; color: var(--deep-blue);" id="statActive">0</div>
+                <div style="color: var(--terracotta);">Aktif Ödünç</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2em; color: var(--deep-blue);" id="statTotalBorrowed">0</div>
+                <div style="color: var(--terracotta);">Toplam Ödünç</div>
+            </div>
+        </div>
+
+        <!-- Admin yetki kontrolü -->
+        <div id="adminContent">
+            <!-- Kitap Ekleme Formu -->
+            <h2 class="page-title" style="font-size: 1.3em;">➕ Yeni Kitap Ekle</h2>
+            <div class="card form-container wide" id="addBookSection">
+                <form id="addBookForm" onsubmit="return handleAddBook(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="bookTitle">Kitap Adı</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookAuthor">Yazar</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookIsbn">ISBN</label>
+                            <input type="text" id="bookIsbn">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCategory">Kategori</label>
+                            <select id="bookCategory">
+                                <option>Roman</option>
+                                <option>Bilim Kurgu</option>
+                                <option>Tarihi Roman</option>
+                                <option>Kişisel Gelişim</option>
+                                <option>Çocuk</option>
+                                <option>Siyaset</option>
+                                <option>Bilim</option>
+                                <option>Diğer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookYear">Yayın Yılı</label>
+                            <input type="number" id="bookYear" min="1000" max="2026">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCopies">Adet</label>
+                            <input type="number" id="bookCopies" min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDesc">Açıklama</label>
+                        <textarea id="bookDesc" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-terracotta">📚 Kitap Ekle</button>
+                    <div id="addBookMessage" class="alert" style="margin-top: 10px;"></div>
+                </form>
+            </div>
+
+            <!-- Tüm Ödünç Kayıtları -->
+            <h2 class="page-title" style="font-size: 1.3em; margin-top: 30px;">📋 Tüm Ödünç İşlemleri</h2>
+            <div id="allBorrows">
+                <p style="color: #888; padding: 15px;">Yükleniyor...</p>
+            </div>
+
+            <!-- Kullanıcı Listesi -->
+            <h2 class="page-title" style="font-size: 1.3em; margin-top: 30px;">👥 Üye Listesi</h2>
+            <div id="userList">
+                <p style="color: #888; padding: 15px;">Yükleniyor...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Admin yetki kontrolü
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        } else if (user.role !== 'admin') {
+            window.location.href = 'index.html';
+        }
+
+        onDBReady(function() {
+            // Admin istatistiklerini doldur
+            document.getElementById('statBooks').textContent = getBookCount();
+            document.getElementById('statUsers').textContent = getUserCount();
+            document.getElementById('statActive').textContent = getBorrowedCount();
+            document.getElementById('statTotalBorrowed').textContent = getTotalBorrowedCount();
+
+            // Tüm ödünç kayıtlarını getir
+            const borrows = getAllBorrowedBooks();
+            const borrowContainer = document.getElementById('allBorrows');
+
+            if (borrows.length === 0) {
+                borrowContainer.innerHTML = '<div class="card" style="color: #888; text-align: center;">📭 Henüz ödünç işlemi yok.</div>';
+            } else {
+                let html = '<div class="table-container"><table><thead><tr><th>#</th><th>Kitap</th><th>Kullanıcı</th><th>Alınma</th><th>İade</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
+                borrows.forEach((b, i) => {
+                    const status = b.return_date
+                        ? '<span style="color:#27ae60;">✅ İade</span>'
+                        : (isOverdue(b.due_date)
+                            ? '<span style="color:#c0392b;font-weight:600;">⚠️ Gecikmiş</span>'
+                            : '<span style="color:#2980b9;">📖 Aktif</span>');
+
+                    const returnBtn = b.return_date ? '' : `<button class="btn btn-gold btn-sm" onclick="adminReturnBook(${b.borrowed_id})">İade Al</button>`;
+
+                    html += `<tr>
+                        <td>${i+1}</td>
+                        <td>${b.title}</td>
+                        <td>${b.full_name || b.username}</td>
+                        <td>${formatDate(b.borrow_date)}</td>
+                        <td>${b.return_date ? formatDate(b.return_date) : formatDate(b.due_date)}</td>
+                        <td>${status}</td>
+                        <td>${returnBtn}</td>
+                    </tr>`;
+                });
+                html += '</tbody></table></div>';
+                borrowContainer.innerHTML = html;
+            }
+
+            // Kullanıcı listesi
+            const users = getAllUsers();
+            const userContainer = document.getElementById('userList');
+            let html2 = '<div class="table-container"><table><thead><tr><th>ID</th><th>Kullanıcı Adı</th><th>Ad Soyad</th><th>E-posta</th><th>Rol</th><th>Kayıt</th></tr></thead><tbody>';
+            users.forEach(u => {
+                const roleDisplay = u.role === 'admin' ? '👑 Yönetici' : '👤 Üye';
+                html2 += `<tr>
+                    <td>${u.id}</td>
+                    <td>${u.username}</td>
+                    <td>${u.full_name || '-'}</td>
+                    <td>${u.email}</td>
+                    <td>${roleDisplay}</td>
+                    <td>${formatDate(u.created_at)}</td>
+                </tr>`;
+            });
+            html2 += '</tbody></table></div>';
+            userContainer.innerHTML = html2;
+        });
+
+        // Admin kitap ekleme
+        function handleAddBook(e) {
+            e.preventDefault();
+            const title = document.getElementById('bookTitle').value;
+            const author = document.getElementById('bookAuthor').value;
+            const isbn = document.getElementById('bookIsbn').value;
+            const category = document.getElementById('bookCategory').value;
+            const year = parseInt(document.getElementById('bookYear').value) || 2024;
+            const copies = parseInt(document.getElementById('bookCopies').value) || 1;
+            const desc = document.getElementById('bookDesc').value;
+
+            // addBook() database.js'de: INSERT INTO books
+            onDBReady(function() {
+                const result = addBook(title, author, isbn, category, year, copies, desc);
+                if (result.success) {
+                    showMessage('addBookMessage', result.message, 'success');
+                    document.getElementById('addBookForm').reset();
+                    // İstatistikleri güncelle
+                    document.getElementById('statBooks').textContent = getBookCount();
+                } else {
+                    showMessage('addBookMessage', result.message, 'error');
+                }
+            });
+            return false;
+        }
+
+        // Admin kitap iade alma
+        function adminReturnBook(borrowedId) {
+            if (!confirm('Bu kitabın iadesini onaylıyor musunuz?')) return;
+            onDBReady(function() {
+                const result = returnBook(borrowedId);
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    location.reload();
+                } else {
+                    alert('❌ ' + result.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphane - Profilim</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">👤 Profilim</h1>
+
+        <div id="profileContent">
+            <p style="text-align: center; color: #888; padding: 30px;">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user) { window.location.href = 'login.html'; }
+
+        onDBReady(function() {
+            // Mevcut kullanıcı bilgilerini users tablosundan al (güncel veri)
+            const currentData = queryOne('SELECT * FROM users WHERE id = ?', [user.id]);
+
+            const hasImage = currentData.profile_image && currentData.profile_image.trim() !== '';
+            const profileImage = hasImage ? currentData.profile_image : '';
+
+            document.getElementById('profileContent').innerHTML = `
+                <div style="display: grid; grid-template-columns: 280px 1fr; gap: 25px; align-items: start;">
+
+                    <!-- Sol: Profil Resmi Kartı -->
+                    <div class="card" style="text-align: center;">
+                        ${hasImage
+                            ? `<img src="${profileImage}" alt="Profil Resmi" id="profilePic"
+                                   style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);margin-bottom:10px;">`
+                            : `<div id="profilePicPlaceholder"
+                                   style="width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:var(--light-gray);font-size:4em;color:var(--deep-blue);">👤</div>
+                               <img src="" alt="" id="profilePic" style="display:none;">`
+                        }
+                        <p style="font-size: 0.9em; color: var(--deep-blue); font-weight: 600;">${currentData.full_name || currentData.username}</p>
+                        <p style="font-size: 0.8em; color: #888;">@${currentData.username}</p>
+
+                        <hr style="margin: 15px 0;">
+
+                        <h4 style="color: var(--deep-blue); font-size: 0.9em;">Profil Resmi URL</h4>
+                        <p style="font-size:0.75em; color:#888; margin-bottom:5px;">Boş bırakırsanız resim kalkar.</p>
+                        <div style="display: flex; gap: 5px; margin-top: 8px;">
+                            <input type="text" id="profileImageInput" value="${profileImage}" placeholder="Resim URL'si veya boş" style="flex:1; padding:8px; border:2px solid var(--light-gray); border-radius:8px; font-size:0.85em;">
+                            <button class="btn btn-primary" onclick="saveProfileImage()" style="white-space:nowrap; min-width:85px;">Kaydet</button>
+                        </div>
+                        <div id="imageMessage" class="alert" style="margin-top:8px;"></div>
+                    </div>
+
+                    <!-- Sağ: Bilgi Güncelleme Kartı -->
+                    <div>
+                        <!-- Kullanıcı Adı -->
+                        <div class="card">
+                            <h3 style="color: var(--deep-blue); font-size: 1em;">Kullanıcı Adı</h3>
+                            <p style="font-size:0.85em; color:#888; margin-bottom:8px;">Şu anki: <strong>${currentData.username}</strong></p>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="newUsername" placeholder="Yeni kullanıcı adı" style="flex:1; padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
+                                <button class="btn btn-terracotta btn-sm" onclick="saveUsername()" style="white-space:nowrap;">Güncelle</button>
+                            </div>
+                            <div id="usernameMessage" class="alert" style="margin-top:8px;"></div>
+                        </div>
+
+                        <!-- Şifre Değiştir -->
+                        <div class="card">
+                            <h3 style="color: var(--deep-blue); font-size: 1em;">Şifre Değiştir</h3>
+                            <div style="display: grid; gap: 10px;">
+                                <input type="password" id="oldPassword" placeholder="Eski şifre" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
+                                <input type="password" id="newPassword" placeholder="Yeni şifre (en az 8 karakter)" minlength="8" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
+                                <input type="password" id="newPasswordConfirm" placeholder="Yeni şifre (tekrar)" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
+                                <button class="btn btn-terracotta" onclick="savePassword()">Şifreyi Güncelle</button>
+                            </div>
+                            <div id="passwordMessage" class="alert" style="margin-top:8px;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function saveUsername() {
+            const val = document.getElementById('newUsername').value.trim();
+            if (!val) { showMessage('usernameMessage', 'Lütfen bir kullanıcı adı girin.', 'error'); return; }
+            onDBReady(function() {
+                const r = updateUsername(user.id, val);
+                showMessage('usernameMessage', r.message, r.success ? 'success' : 'error');
+                if (r.success) setTimeout(function() { location.reload(); }, 1200);
+            });
+        }
+
+        function savePassword() {
+            const old = document.getElementById('oldPassword').value;
+            const pwd = document.getElementById('newPassword').value;
+            const pwd2 = document.getElementById('newPasswordConfirm').value;
+            if (!old || !pwd) { showMessage('passwordMessage', 'Tüm alanları doldurun.', 'error'); return; }
+            if (pwd.length < 8) { showMessage('passwordMessage', 'Şifre en az 8 karakter olmalı.', 'error'); return; }
+            if (pwd !== pwd2) { showMessage('passwordMessage', 'Yeni şifreler eşleşmiyor.', 'error'); return; }
+            onDBReady(function() {
+                const r = updatePassword(user.id, old, pwd);
+                showMessage('passwordMessage', r.message, r.success ? 'success' : 'error');
+                if (r.success) { document.getElementById('oldPassword').value = ''; document.getElementById('newPassword').value = ''; document.getElementById('newPasswordConfirm').value = ''; }
+            });
+        }
+
+        function saveProfileImage() {
+            var btn = event ? event.target : document.querySelector('#profileContent button');
+            btn.disabled = true;
+            btn.textContent = 'Kaydediliyor...';
+            document.getElementById('imageMessage').style.display = 'none';
+            var val = document.getElementById('profileImageInput').value.trim();
+            onDBReady(function() {
+                var r = updateProfileImage(user.id, val);
+                var msg = document.getElementById('imageMessage');
+                msg.textContent = r.message;
+                msg.className = 'alert alert-' + (r.success ? 'success' : 'error');
+                msg.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Kaydet';
+                if (r.success) {
+                    // Resmi hemen güncelle (reload beklemeden)
+                    var pic = document.getElementById('profilePic');
+                    var placeholder = document.getElementById('profilePicPlaceholder');
+                    if (!val) {
+                        if (pic) { pic.style.display = 'none'; pic.src = ''; }
+                        if (placeholder) placeholder.style.display = 'flex';
+                    } else {
+                        if (pic) { pic.src = val; pic.style.display = 'block'; }
+                        if (placeholder) placeholder.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

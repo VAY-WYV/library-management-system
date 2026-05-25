@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Benzersiz başlık (dosya adından farklı) -->
+    <title>Kütüphane - Kullanıcı Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">👤 Kullanıcı Panelim</h1>
+
+        <!-- Kullanıcı bilgileri -->
+        <div id="userInfo"></div>
+
+        <!-- Aktif ödünç kitaplar -->
+        <h2 class="page-title" style="font-size: 1.3em;">📖 Aktif Ödünç Kitaplarım</h2>
+        <div id="myActiveBooks">
+            <p style="text-align: center; color: #888; padding: 20px;">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Giriş yapmamış kullanıcıyı login'e yönlendir
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        onDBReady(function() {
+            // Veritabanından güncel profil resmini al
+            const dbUser = queryOne('SELECT profile_image FROM users WHERE id = ?', [user.id]);
+            const hasPic = dbUser && dbUser.profile_image && dbUser.profile_image.trim() !== '';
+
+            // Kullanıcı bilgi kartı
+            document.getElementById('userInfo').innerHTML = `
+                <div class="card" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    ${hasPic
+                        ? `<img src="${dbUser.profile_image}" alt="${user.full_name}"
+                               style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);">`
+                        : `<div style="width:80px;height:80px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;background:var(--light-gray);font-size:2.2em;color:var(--deep-blue);">👤</div>`
+                    }
+                    <div>
+                        <h3 style="color: var(--deep-blue);">${user.full_name || user.username}</h3>
+                        <p style="color: #666;">@${user.username} • ${user.email}</p>
+                        <p style="font-size: 0.85em; color: var(--terracotta);">
+                            🎭 Rol: ${user.role === 'admin' ? 'Yönetici' : 'Üye'} • 
+                            📅 Kayıt: ${formatDate(user.created_at)}
+                        </p>
+                    </div>
+                    <div style="margin-left: auto;">
+                        <button class="btn btn-danger btn-sm" onclick="logoutUser()">🚪 Çıkış Yap</button>
+                    </div>
+                </div>
+            `;
+
+            // Aktif ödünç kitapları getir
+            const activeBooks = getUserActiveBorrows(user.id);
+            const container = document.getElementById('myActiveBooks');
+
+            if (activeBooks.length === 0) {
+                container.innerHTML = `
+                    <div class="card" style="text-align: center; color: #888;">
+                        📭 Henüz ödünç aldığınız bir kitap bulunmuyor.
+                        <br><br>
+                        <a href="catalog.html" class="btn btn-terracotta">📚 Kataloğa Göz At</a>
+                    </div>
+                `;
+            } else {
+                let html = '<div class="borrowed-list">';
+                activeBooks.forEach(bb => {
+                    const dueDate = formatDate(bb.due_date);
+                    const overdue = isOverdue(bb.due_date);
+                    const overdueClass = overdue ? 'overdue' : '';
+
+                    html += `
+                        <div class="borrowed-item">
+                            <img src="https://picsum.photos/seed/kitap${bb.book_id}/200/200" alt="${bb.title}">
+                            <div class="info">
+                                <h4>${bb.title}</h4>
+                                <p>${bb.author}</p>
+                                <p class="${overdueClass}">
+                                    📅 Teslim tarihi: ${dueDate}
+                                    ${overdue ? ' ⚠️ (GECİKMİŞ!)' : ''}
+                                </p>
+                            </div>
+                            <button class="btn btn-gold btn-sm" onclick="returnBookFunc(${bb.borrowed_id})">
+                                🔄 İade Et
+                            </button>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                container.innerHTML = html;
+            }
+        });
+
+        // Kitap iade fonksiyonu
+        function returnBookFunc(borrowedId) {
+            if (!confirm('Kitabı iade etmek istediğinize emin misiniz?')) return;
+
+            onDBReady(function() {
+                const result = returnBook(borrowedId);
+                if (result.success) {
+                    alert('✅ ' + result.message);
+                    location.reload();
+                } else {
+                    alert('❌ ' + result.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

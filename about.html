@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Benzersiz başlık (dosya adından farklı) -->
+    <title>Kütüphane - Hakkımızda</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">ℹ️ Hakkımızda</h1>
+
+        <div class="two-col">
+            <!-- Sol sütun: Kütüphane tarihi -->
+            <div>
+                <div class="card">
+                    <h3 style="color: var(--deep-blue);">📜 Kütüphanemizin Hikayesi</h3>
+                    <p style="line-height: 1.7; color: #444;">
+                        Kütüphanemiz, 2020 yılında bilgiye erişimi herkes için kolaylaştırmak amacıyla kuruldu. 
+                        Endülüs mimarisinin zarif desenlerinden ve Zellij sanatının büyüleyici renk paletinden 
+                        ilham alarak tasarlanan kütüphanemiz, geleneksel ile modern teknolojiyi birleştirir.
+                    </p>
+                    <p style="line-height: 1.7; color: #444; margin-top: 10px;">
+                        Koleksiyonumuzda 12.000'den fazla kitap, nadir el yazmaları ve dijital kaynaklar 
+                        bulunmaktadır. Amacımız, okuyucularımıza huzurlu bir ortamda zengin bir bilgi 
+                        dünyası sunmaktır.
+                    </p>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="color: var(--deep-blue);">🎯 Misyon & Vizyon</h3>
+                    <p style="line-height: 1.7; color: #444;">
+                        <strong>Misyon:</strong> Bilgiyi özgürce paylaşmak, okuma alışkanlığını teşvik etmek 
+                        ve her yaştan bireye kaliteli kütüphane hizmeti sunmak.
+                    </p>
+                    <p style="line-height: 1.7; color: #444; margin-top: 8px;">
+                        <strong>Vizyon:</strong> Dijital dönüşümü yakalamış, kullanıcı odaklı ve 
+                        sürdürülebilir bir kütüphane modeli oluşturmak.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sağ sütun: Kütüphane görseli + iletişim -->
+            <div>
+                <!-- Büyük kütüphane görseli -->
+                <img src="https://picsum.photos/seed/kutuphaneici/600/400" 
+                     alt="Kütüphane iç görünümü" 
+                     style="width: 100%; border-radius: var(--arch-radius); box-shadow: var(--shadow); margin-bottom: 20px;">
+
+                <!-- Dış bağlantı (clickable image link) -->
+                <div class="card" style="text-align: center;">
+                    <h3 style="color: var(--deep-blue);">🔗 Kültürel Bağlantılar</h3>
+                    <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                        Endülüs mirasını keşfetmek için tıklayın:
+                    </p>
+                    <a href="https://www.alhambra.org/" target="_blank">
+                        <img src="https://picsum.photos/seed/endulus/400/200" 
+                             alt="El Hamra Sarayı - Endülüs" 
+                             class="clickable-img" 
+                             style="border-radius: 12px; width: 100%;">
+                    </a>
+                    <p style="font-size: 0.85em; margin-top: 8px; color: var(--terracotta);">
+                        🏛️ El Hamra Sarayı - Dünya Mirası
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ekibimiz -->
+        <h2 class="page-title" style="margin-top: 30px;">👥 Ekibimiz</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://picsum.photos/seed/kullanici1/200/200" alt="Yönetici">
+                <h4>Ayşe Kaya</h4>
+                <p>Kütüphane Müdürü</p>
+            </div>
+            <div class="team-card">
+                <img src="https://picsum.photos/seed/kullanici2/200/200" alt="Katalog Sorumlusu">
+                <h4>Mehmet Demir</h4>
+                <p>Katalog Sorumlusu</p>
+            </div>
+            <div class="team-card">
+                <img src="https://picsum.photos/seed/kullanici3/200/200" alt="BT Uzmanı">
+                <h4>Zeynep Yılmaz</h4>
+                <p>Bilgi Teknolojileri</p>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

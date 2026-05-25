@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Benzersiz başlık (dosya adından farklı) -->
+    <title>Kütüphane - Kitap Kataloğu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <h1 class="page-title">📚 Kitap Kataloğu</h1>
+
+        <!-- Arama çubuğu -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Kitap adı, yazar veya kategori ile arayın..." onkeyup="searchBooks()">
+            <button onclick="searchBooks()">🔍 Ara</button>
+        </div>
+
+        <!-- Kitapların listeleneceği alan -->
+        <div id="bookContainer">
+            <p style="text-align: center; color: #888; padding: 40px;">Kitaplar yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Veritabanından kitapları al ve ekranda göster
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const container = document.getElementById('bookContainer');
+
+            // getBooks() database.js'de tanımlı
+            // SQL: SELECT * FROM books WHERE title LIKE ? OR author LIKE ? ORDER BY title
+            const books = getBooks(searchTerm);
+
+            if (books.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #888; padding: 40px;">📭 Kitap bulunamadı.</p>';
+                return;
+            }
+
+            // Her kitap için bir kart oluştur
+            // Her kitap kartı, book-detail.html sayfasına bağlantı içerir
+            let html = '<div class="book-grid">';
+            books.forEach(book => {
+                const status = book.copies_available > 0
+                    ? `<span class="available">✅ Mevcut (${book.copies_available} adet)</span>`
+                    : `<span class="unavailable">❌ Şu an ödünç verilemez</span>`;
+
+                // Kapak resmi yoksa varsayılan kullan
+                const cover = book.cover_image || 'https://picsum.photos/seed/kitap' + book.id + '/300/400';
+
+                html += `
+                    <div class="book-card">
+                        <a href="book-detail.html?id=${book.id}">
+                            <img src="${cover}" alt="${book.title}" loading="lazy">
+                        </a>
+                        <div class="book-card-body">
+                            <h4>${book.title}</h4>
+                            <p>${book.author} (${book.publish_year || '?'})</p>
+                            <span class="${book.copies_available > 0 ? 'available' : 'unavailable'}">
+                                ${status}
+                            </span>
+                            <br><br>
+                            <a href="book-detail.html?id=${book.id}" class="btn btn-primary btn-sm">Detay</a>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // DB hazır olunca kitapları yükle
+        onDBReady(function() {
+            searchBooks();
+        });
+    </script>
+</body>
+</html>
