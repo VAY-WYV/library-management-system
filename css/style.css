@@ -16,7 +16,7 @@
     --text-dark: #2c1810;
     --text-light: #f5f0e8;
     --shadow: 0 4px 20px rgba(15, 36, 64, 0.15);
-    --arch-radius: 40px 40px 10px 10px;
+    --arch-radius: 8px;
     --transition: 0.3s ease;
 }
 
@@ -83,7 +83,7 @@ body::before {
     display: block;
     font-size: 0.92em;
     transition: background var(--transition), color var(--transition);
-    border-radius: 6px 6px 0 0;
+    border-radius: 4px 4px 0 0;
 }
 
 .nav-links li a:hover,
@@ -117,7 +117,7 @@ body::before {
     background: var(--terracotta);
     color: var(--white);
     border: none;
-    border-radius: 50%;
+    border-radius: 8px;
     width: 50px;
     height: 50px;
     font-size: 1.3em;
@@ -131,54 +131,25 @@ body::before {
     transform: translateY(-3px);
 }
 
-/* --- Kemer (Arch) Motifli Kartlar --- */
-.card {
+/* --- Kartlar --- */
+.card, .card-arch {
     background: var(--white);
     border-radius: var(--arch-radius);
+    border: 1px solid var(--light-gray);
     box-shadow: var(--shadow);
     padding: 25px;
     margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: transform var(--transition);
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.card:hover {
+.card:hover, .card-arch:hover {
     transform: translateY(-3px);
-}
-
-/* Kemer dekorasyonu */
-.card::before {
-    content: '';
-    display: block;
-    height: 4px;
-    background: linear-gradient(90deg, var(--deep-blue), var(--gold), var(--terracotta), var(--gold), var(--deep-blue));
-    margin: -25px -25px 15px -25px;
-    border-radius: 0 0 2px 2px;
+    box-shadow: 0 6px 25px rgba(15, 36, 64, 0.2);
+    border-color: var(--gold);
 }
 
 .card-arch {
-    background: var(--white);
-    border-radius: var(--arch-radius);
-    box-shadow: var(--shadow);
-    padding: 25px;
-    margin-bottom: 20px;
     text-align: center;
-    position: relative;
-}
-
-.card-arch::after {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 30px;
-    background: var(--cream);
-    border-radius: 30px 30px 0 0;
-    border: 3px solid var(--gold);
-    border-bottom: none;
 }
 
 /* --- Kahraman Bölümü (Hero) --- */
@@ -216,11 +187,19 @@ body::before {
 
 .stat-box {
     background: var(--white);
-    border-radius: 20px;
+    border-radius: 8px;
     padding: 18px 12px;
     text-align: center;
     box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
     border-bottom: 3px solid var(--gold);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(15, 36, 64, 0.2);
+    border-color: var(--gold);
 }
 
 .stat-box .number {
@@ -263,7 +242,7 @@ body::before {
     width: 100%;
     padding: 11px 14px;
     border: 2px solid var(--light-gray);
-    border-radius: 10px;
+    border-radius: 6px;
     font-size: 0.95em;
     transition: border-color var(--transition);
     background: var(--cream);
@@ -295,7 +274,7 @@ body::before {
     display: inline-block;
     padding: 10px 24px;
     border: none;
-    border-radius: 25px;
+    border-radius: 6px;
     font-size: 0.95em;
     font-weight: 600;
     cursor: pointer;
@@ -362,9 +341,10 @@ table {
     width: 100%;
     border-collapse: collapse;
     background: var(--white);
-    border-radius: 12px;
+    border-radius: 6px;
     overflow: hidden;
     box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
 }
 
 th, td {
@@ -391,7 +371,7 @@ tr:last-child td {
 /* --- Uyarı / Mesaj Kutuları --- */
 .alert {
     padding: 14px 18px;
-    border-radius: 10px;
+    border-radius: 6px;
     margin-bottom: 15px;
     font-size: 0.9em;
     display: none;
@@ -484,14 +464,14 @@ footer {
 img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 .thumbnail-img {
     width: 150px;
     height: 150px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 6px;
     cursor: pointer;
     transition: transform var(--transition);
     border: 3px solid var(--gold);
@@ -528,14 +508,17 @@ img {
 
 .book-card {
     background: var(--white);
-    border-radius: 16px;
+    border-radius: 6px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    transition: transform var(--transition);
+    border: 1px solid var(--light-gray);
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .book-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(15, 36, 64, 0.2);
+    border-color: var(--gold);
 }
 
 .book-card img {
@@ -583,7 +566,7 @@ img {
     flex: 1;
     padding: 11px 16px;
     border: 2px solid var(--light-gray);
-    border-radius: 25px;
+    border-radius: 6px;
     font-size: 0.95em;
     background: var(--white);
 }
@@ -596,7 +579,7 @@ img {
 .search-bar button {
     padding: 10px 24px;
     border: none;
-    border-radius: 25px;
+    border-radius: 6px;
     background: var(--deep-blue);
     color: var(--cream);
     cursor: pointer;
@@ -614,6 +597,7 @@ img {
     background: var(--white);
     border-radius: var(--arch-radius);
     box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
     margin: 30px auto;
     max-width: 500px;
 }
@@ -656,10 +640,18 @@ img {
 
 .team-card {
     background: var(--white);
-    border-radius: 16px;
+    border-radius: 6px;
     padding: 20px;
     text-align: center;
     box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(15, 36, 64, 0.2);
+    border-color: var(--gold);
 }
 
 .team-card img {
@@ -702,15 +694,23 @@ img {
     gap: 15px;
     background: var(--white);
     padding: 15px;
-    border-radius: 12px;
+    border-radius: 6px;
     box-shadow: var(--shadow);
+    border: 1px solid var(--light-gray);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.borrowed-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(15, 36, 64, 0.2);
+    border-color: var(--gold);
 }
 
 .borrowed-item img {
     width: 60px;
     height: 80px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 4px;
 }
 
 .borrowed-item .info {

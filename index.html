@@ -1,54 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane Yönetim Sistemi - Ana Sayfa</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <!-- Navigasyon, app.js tarafından otomatik oluşturulur -->
     <header></header>
 
     <!-- Ana içerik - Tam sayfa sığacak şekilde tasarlandı -->
-    <div class="container" style="min-height: calc(100vh - 130px); display: flex; flex-direction: column; justify-content: center;">
-        <!-- Kahraman Bölümü -->
-        <div class="hero">
-            <h1>📚 Kütüphane Yönetim Sistemi</h1>
-            <p>Endülüs mimarisinden ilham alan modern kütüphane deneyimi. Binlerce kitap, anlık takip ve kolay yönetim.</p>
-            <!-- Tıklanabilir resim - kataloğa yönlendirir -->
-            <a href="catalog.html">
-                <img src="https://picsum.photos/seed/kutuphanegiris/400/200" alt="Kütüphane girişi" style="max-width: 100%; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-            </a>
-        </div>
+    <div
+      class="container"
+      style="
+        min-height: calc(100vh - 130px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      "
+    >
+      <!-- Kahraman Bölümü -->
+      <div class="hero">
+        <h1>📚 Kütüphane Yönetim Sistemi</h1>
+        <p>
+          Endülüs mimarisinden ilham alan modern kütüphane deneyimi. Binlerce
+          kitap, anlık takip ve kolay yönetim.
+        </p>
+        <!-- Tıklanabilir resim - kataloğa yönlendirir -->
+        <a href="catalog.html">
+          <img
+            src="https://picsum.photos/seed/kutuphanegiris/400/200"
+            alt="Kütüphane girişi"
+            style="
+              max-width: 100%;
+              border-radius: 20px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            "
+          />
+        </a>
+      </div>
 
-        <!-- İstatistikler - DB'den dinamik (database.js ile doldurulur) -->
-        <div class="stats" id="homeStats">
-            <div class="stat-box">
-                <div class="number" id="totalBooks">0</div>
-                <div class="label">Kitap Sayısı</div>
-            </div>
-            <div class="stat-box">
-                <div class="number" id="totalUsers">0</div>
-                <div class="label">Üye Sayısı</div>
-            </div>
-            <div class="stat-box">
-                <div class="number" id="activeBorrows">0</div>
-                <div class="label">Ödünç Kitaplar</div>
-            </div>
-            <div class="stat-box">
-                <div class="number">7/24</div>
-                <div class="label">Açık</div>
-            </div>
+      <!-- İstatistikler - DB'den dinamik (database.js ile doldurulur) -->
+      <div class="stats" id="homeStats">
+        <div class="stat-box">
+          <div class="number" id="totalBooks">0</div>
+          <div class="label">Kitap Sayısı</div>
         </div>
+        <div class="stat-box">
+          <div class="number" id="totalUsers">0</div>
+          <div class="label">Üye Sayısı</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" id="activeBorrows">0</div>
+          <div class="label">Ödünç Kitaplar</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">12/24</div>
+          <div class="label">Açık</div>
+        </div>
+      </div>
 
-        <!-- Hızlı Linkler -->
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 15px;">
-            <a href="catalog.html" class="btn btn-primary">📋 Kataloğu Görüntüle</a>
-            <a href="login.html" class="btn btn-gold">🔑 Giriş Yap</a>
-            <a href="register.html" class="btn btn-terracotta">📝 Kayıt Ol</a>
-        </div>
+      <!-- Hızlı Linkler -->
+      <div
+        style="
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          justify-content: center;
+          margin-top: 15px;
+        "
+      >
+        <a href="catalog.html" class="btn btn-primary">📋 Kataloğu Görüntüle</a>
+        <a href="login.html" class="btn btn-gold">🔑 Giriş Yap</a>
+        <a href="register.html" class="btn btn-terracotta">📝 Kayıt Ol</a>
+      </div>
     </div>
 
     <footer></footer>
@@ -59,12 +86,13 @@
     <script src="js/database.js"></script>
     <script src="js/app.js"></script>
     <script>
-        // Ana sayfa istatistiklerini veritabanından doldur
-        onDBReady(function() {
-            document.getElementById('totalBooks').textContent = getBookCount();
-            document.getElementById('totalUsers').textContent = getUserCount();
-            document.getElementById('activeBorrows').textContent = getBorrowedCount();
-        });
+      // Ana sayfa istatistiklerini veritabanından doldur
+      onDBReady(function () {
+        document.getElementById("totalBooks").textContent = getBookCount();
+        document.getElementById("totalUsers").textContent = getUserCount();
+        document.getElementById("activeBorrows").textContent =
+          getBorrowedCount();
+      });
     </script>
-</body>
+  </body>
 </html>
