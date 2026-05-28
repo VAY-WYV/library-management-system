@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphane - Kitap Düzenle</title>
+    <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <div id="editPage">
+            <p style="text-align: center; padding: 40px; color: var(--color-text-quaternary);">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+    <script src="js/database.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script>
+        onDBReady(function() {
+            const bookId = parseInt(getURLParameter('id'));
+            const container = document.getElementById('editPage');
+
+            if (!bookId) {
+                container.innerHTML = '<div class="alert alert-error">Geçersiz kitap ID\'si.</div>';
+                return;
+            }
+
+            const book = getBook(bookId);
+            if (!book) {
+                container.innerHTML = '<div class="alert alert-error">Kitap bulunamadı!</div>';
+                return;
+            }
+
+            const cover = book.cover_image || '';
+
+            container.innerHTML = `
+                <div class="page-header">
+                    <div class="page-header-inner">
+                        <div>
+                            <a href="book-detail.html?id=${book.id}" class="btn btn-ghost btn-sm" style="margin-bottom:var(--space-3);display:inline-flex;gap:var(--space-1)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke:currentColor"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                                <span>Kitap Detayına Dön</span>
+                            </a>
+                            <h1 class="page-title">Kitap Düzenle</h1>
+                            <p class="page-subtitle">${book.title}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-narrow">
+                    <div class="card">
+                        <form id="editForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+                                <div class="form-group">
+                                    <label class="form-label" for="editTitle">Başlık</label>
+                                    <input class="form-input" id="editTitle" value="${book.title.replace(/"/g, '&quot;')}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="editAuthor">Yazar</label>
+                                    <input class="form-input" id="editAuthor" value="${book.author.replace(/"/g, '&quot;')}" required>
+                                </div>
+                            </div>
+
+                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)">
+                                <div class="form-group">
+                                    <label class="form-label" for="editCategory">Kategori</label>
+                                    <input class="form-input" id="editCategory" value="${(book.category || '').replace(/"/g, '&quot;')}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="editYear">Yayın Yılı</label>
+                                    <input class="form-input" id="editYear" type="number" value="${book.publish_year || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="editCopies">Stok Adedi</label>
+                                    <input class="form-input" id="editCopies" type="number" value="${book.total_copies || 1}" min="0">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Kapak Görseli</label>
+                                <div style="display:flex;align-items:center;gap:var(--space-3)">
+                                    <button type="button" class="btn-file" onclick="document.getElementById('editCoverFile').click()">📁 Resim Seç</button>
+                                    <span class="file-name" id="editCoverText">${cover ? 'Mevcut resim' : 'Dosya seçilmedi'}</span>
+                                    <input type="file" id="editCoverFile" accept="image/*" style="display:none">
+                                </div>
+                                <input type="hidden" id="editCoverData" value="${cover.replace(/"/g, '&quot;')}">
+                            </div>
+                            <div id="coverPreview" style="margin-bottom:var(--space-4)">
+                                ${cover ? `<img src="${cover}" alt="Kapak" style="max-height:140px;width:auto;border-radius:var(--radius-md);border:1px solid var(--color-border);box-shadow:0 2px 8px rgba(0,0,0,0.08)">` : ''}
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="editDesc">Açıklama</label>
+                                <textarea class="form-textarea" id="editDesc" rows="5">${(book.description || '').replace(/"/g, '&quot;')}</textarea>
+                            </div>
+
+                            <div id="editMessage" class="alert"></div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+                                <a href="book-detail.html?id=${book.id}" class="btn btn-ghost">İptal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('editCoverFile').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                document.getElementById('editCoverText').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('coverPreview').innerHTML = '<img src="' + ev.target.result + '" alt="Kapak" style="max-height:140px;width:auto;border-radius:var(--radius-md);border:1px solid var(--color-border);box-shadow:0 2px 8px rgba(0,0,0,0.08)">';
+                    document.getElementById('editCoverData').value = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('editForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title = document.getElementById('editTitle').value.trim();
+                const author = document.getElementById('editAuthor').value.trim();
+
+                if (!title || !author) {
+                    const msg = document.getElementById('editMessage');
+                    msg.className = 'alert alert-error';
+                    msg.textContent = 'Başlık ve yazar zorunludur!';
+                    return;
+                }
+
+                const result = updateBook(
+                    book.id,
+                    title,
+                    author,
+                    document.getElementById('editCategory').value.trim(),
+                    document.getElementById('editYear').value,
+                    document.getElementById('editDesc').value.trim(),
+                    document.getElementById('editCoverData').value
+                );
+
+                const msg = document.getElementById('editMessage');
+                if (result.success) {
+                    msg.className = 'alert alert-success';
+                    msg.textContent = result.message;
+                    setTimeout(function() {
+                        window.location.href = 'book-detail.html?id=' + book.id;
+                    }, 1000);
+                } else {
+                    msg.className = 'alert alert-error';
+                    msg.textContent = result.message;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

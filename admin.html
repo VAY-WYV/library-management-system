@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Yönetici Paneli</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
     <header></header>
@@ -49,10 +49,6 @@
                             <input type="text" id="bookAuthor" required>
                         </div>
                         <div class="form-group">
-                            <label for="bookIsbn">ISBN</label>
-                            <input type="text" id="bookIsbn">
-                        </div>
-                        <div class="form-group">
                             <label for="bookCategory">Kategori</label>
                             <select id="bookCategory">
                                 <option>Roman</option>
@@ -73,6 +69,15 @@
                             <label for="bookCopies">Adet</label>
                             <input type="number" id="bookCopies" min="1" value="1">
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookCoverFile">Kapak Görseli</label>
+                        <div>
+                            <button type="button" class="btn-file" onclick="document.getElementById('bookCoverFile').click()">📁 Resim Seç</button>
+                            <span class="file-name" id="bookCoverText">Dosya seçilmedi</span>
+                            <input type="file" id="bookCoverFile" accept="image/*" style="display:none">
+                        </div>
+                        <input type="hidden" id="bookCoverData" value="">
                     </div>
                     <div class="form-group">
                         <label for="bookDesc">Açıklama</label>
@@ -98,8 +103,8 @@
     </div>
 
     <footer></footer>
-    <script src="js/database.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/database.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
     <script>
         // Admin yetki kontrolü
         const user = getCurrentUser();
@@ -166,20 +171,31 @@
             userContainer.innerHTML = html2;
         });
 
+        document.getElementById('bookCoverFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('bookCoverText').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                document.getElementById('bookCoverData').value = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
         // Admin kitap ekleme
         function handleAddBook(e) {
             e.preventDefault();
             const title = document.getElementById('bookTitle').value;
             const author = document.getElementById('bookAuthor').value;
-            const isbn = document.getElementById('bookIsbn').value;
             const category = document.getElementById('bookCategory').value;
             const year = parseInt(document.getElementById('bookYear').value) || 2024;
             const copies = parseInt(document.getElementById('bookCopies').value) || 1;
             const desc = document.getElementById('bookDesc').value;
+            const coverData = document.getElementById('bookCoverData').value;
 
             // addBook() database.js'de: INSERT INTO books
             onDBReady(function() {
-                const result = addBook(title, author, isbn, category, year, copies, desc);
+                const result = addBook(title, author, category, year, copies, desc, coverData);
                 if (result.success) {
                     showMessage('addBookMessage', result.message, 'success');
                     document.getElementById('addBookForm').reset();

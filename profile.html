@@ -4,22 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kütüphane - Profilim</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
     <header></header>
 
     <div class="container">
-        <h1 class="page-title">👤 Profilim</h1>
+        <div class="page-header">
+            <div class="page-header-inner">
+                <div>
+                    <h1 class="page-title">Profilim</h1>
+                    <p class="page-subtitle">Hesap bilgilerinizi görüntüleyin ve düzenleyin</p>
+                </div>
+            </div>
+        </div>
 
         <div id="profileContent">
-            <p style="text-align: center; color: #888; padding: 30px;">Yükleniyor...</p>
+            <p style="text-align: center; color: var(--color-text-quaternary); padding: var(--space-10);">Yükleniyor...</p>
         </div>
     </div>
 
     <footer></footer>
-    <script src="js/database.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/database.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
     <script>
         const user = getCurrentUser();
         if (!user) { window.location.href = 'login.html'; }
@@ -32,58 +39,109 @@
             const profileImage = hasImage ? currentData.profile_image : '';
 
             document.getElementById('profileContent').innerHTML = `
-                <div style="display: grid; grid-template-columns: 280px 1fr; gap: 25px; align-items: start;">
+                <div class="detail-grid">
 
-                    <!-- Sol: Profil Resmi Kartı -->
-                    <div class="card" style="text-align: center;">
-                        ${hasImage
-                            ? `<img src="${profileImage}" alt="Profil Resmi" id="profilePic"
-                                   style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);margin-bottom:10px;">`
-                            : `<div id="profilePicPlaceholder"
-                                   style="width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:var(--light-gray);font-size:4em;color:var(--deep-blue);">👤</div>
-                               <img src="" alt="" id="profilePic" style="display:none;">`
-                        }
-                        <p style="font-size: 0.9em; color: var(--deep-blue); font-weight: 600;">${currentData.full_name || currentData.username}</p>
-                        <p style="font-size: 0.8em; color: #888;">@${currentData.username}</p>
-
-                        <hr style="margin: 15px 0;">
-
-                        <h4 style="color: var(--deep-blue); font-size: 0.9em;">Profil Resmi URL</h4>
-                        <p style="font-size:0.75em; color:#888; margin-bottom:5px;">Boş bırakırsanız resim kalkar.</p>
-                        <div style="display: flex; gap: 5px; margin-top: 8px;">
-                            <input type="text" id="profileImageInput" value="${profileImage}" placeholder="Resim URL'si veya boş" style="flex:1; padding:8px; border:2px solid var(--light-gray); border-radius:8px; font-size:0.85em;">
-                            <button class="btn btn-primary" onclick="saveProfileImage()" style="white-space:nowrap; min-width:85px;">Kaydet</button>
+                    <!-- Sol: Profil Resmi -->
+                    <div style="text-align:center">
+                        <div class="detail-cover" style="aspect-ratio:1/1;border-radius:50%;max-width:240px;margin:0 auto">
+                            ${hasImage
+                                ? `<img src="${profileImage}" alt="Profil Resmi" id="profilePic"
+                                       style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+                                : `<div id="profilePicPlaceholder" class="book-cover-placeholder" style="border-radius:50%;background:var(--light-gray)">
+                                       <span style="font-size:3em;color:var(--deep-blue);opacity:0.5">👤</span>
+                                   </div>
+                                   <img src="" alt="" id="profilePic" style="display:none;">`
+                            }
                         </div>
-                        <div id="imageMessage" class="alert" style="margin-top:8px;"></div>
+
+                        <div class="card" style="margin-top:var(--space-4);text-align:left">
+                            <div class="detail-meta-label" style="margin-bottom:var(--space-2)">Profil Resmi</div>
+
+                            <div class="form-group">
+                                <label class="form-label">Profil Resmi</label>
+                                <div>
+                                    <button type="button" class="btn-file" onclick="document.getElementById('profileImageFile').click()">📁 Resim Seç</button>
+                                    <span class="file-name" id="profileImageText">Dosya seçilmedi</span>
+                                    <input type="file" id="profileImageFile" accept="image/*" style="display:none">
+                                </div>
+                                <input type="hidden" id="profileImageData" value="${profileImage.replace(/"/g, '&quot;')}">
+                            </div>
+
+                            <button class="btn btn-primary btn-block" onclick="saveProfileImage()">💾 Kaydet</button>
+                            <div id="imageMessage" class="alert" style="margin-top:var(--space-2)"></div>
+                        </div>
                     </div>
 
-                    <!-- Sağ: Bilgi Güncelleme Kartı -->
+                    <!-- Sağ: Bilgiler -->
                     <div>
-                        <!-- Kullanıcı Adı -->
                         <div class="card">
-                            <h3 style="color: var(--deep-blue); font-size: 1em;">Kullanıcı Adı</h3>
-                            <p style="font-size:0.85em; color:#888; margin-bottom:8px;">Şu anki: <strong>${currentData.username}</strong></p>
-                            <div style="display: flex; gap: 8px;">
-                                <input type="text" id="newUsername" placeholder="Yeni kullanıcı adı" style="flex:1; padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
-                                <button class="btn btn-terracotta btn-sm" onclick="saveUsername()" style="white-space:nowrap;">Güncelle</button>
+                            <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)">
+                                <div style="width:40px;height:40px;border-radius:50%;background:var(--deep-blue);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:600;font-size:var(--text-lg)">
+                                    ${(currentData.full_name || currentData.username || '?')[0].toUpperCase()}
+                                </div>
+                                <div>
+                                    <div style="font-weight:600;font-size:var(--text-base)">${currentData.full_name || currentData.username}</div>
+                                    <div style="font-size:var(--text-sm);color:var(--color-text-tertiary)">@${currentData.username}</div>
+                                </div>
                             </div>
-                            <div id="usernameMessage" class="alert" style="margin-top:8px;"></div>
+
+                            <div class="detail-meta-grid">
+                                <div class="detail-meta-item">
+                                    <span class="detail-meta-label">Ad Soyad</span>
+                                    <span class="detail-meta-value">${currentData.full_name || '-'}</span>
+                                </div>
+                                <div class="detail-meta-item">
+                                    <span class="detail-meta-label">E-posta</span>
+                                    <span class="detail-meta-value">${currentData.email || '-'}</span>
+                                </div>
+                                <div class="detail-meta-item">
+                                    <span class="detail-meta-label">Rol</span>
+                                    <span class="detail-meta-value">${currentData.role === 'admin' ? 'Yönetici' : 'Üye'}</span>
+                                </div>
+                                <div class="detail-meta-item">
+                                    <span class="detail-meta-label">Kayıt</span>
+                                    <span class="detail-meta-value">${currentData.created_at ? formatDate(currentData.created_at) : '-'}</span>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Şifre Değiştir -->
+                        <!-- Kullanıcı Adı -->
                         <div class="card">
-                            <h3 style="color: var(--deep-blue); font-size: 1em;">Şifre Değiştir</h3>
-                            <div style="display: grid; gap: 10px;">
-                                <input type="password" id="oldPassword" placeholder="Eski şifre" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
-                                <input type="password" id="newPassword" placeholder="Yeni şifre (en az 8 karakter)" minlength="8" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
-                                <input type="password" id="newPasswordConfirm" placeholder="Yeni şifre (tekrar)" style="padding:10px; border:2px solid var(--light-gray); border-radius:8px;">
-                                <button class="btn btn-terracotta" onclick="savePassword()">Şifreyi Güncelle</button>
+                            <div class="detail-meta-label" style="margin-bottom:var(--space-3)">Kullanıcı Adı</div>
+                            <p style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-2)">Şu anki: <strong>${currentData.username}</strong></p>
+                            <div style="display:flex;gap:var(--space-2)">
+                                <input class="form-input" type="text" id="newUsername" placeholder="Yeni kullanıcı adı">
+                                <button class="btn btn-secondary btn-sm" onclick="saveUsername()" style="white-space:nowrap">Güncelle</button>
                             </div>
-                            <div id="passwordMessage" class="alert" style="margin-top:8px;"></div>
+                            <div id="usernameMessage" class="alert" style="margin-top:var(--space-2)"></div>
+                        </div>
+
+                        <!-- Şifre -->
+                        <div class="card">
+                            <div class="detail-meta-label" style="margin-bottom:var(--space-3)">Şifre Değiştir</div>
+                            <div style="display:grid;gap:var(--space-3)">
+                                <input class="form-input" type="password" id="oldPassword" placeholder="Eski şifre">
+                                <input class="form-input" type="password" id="newPassword" placeholder="Yeni şifre (en az 8 karakter)" minlength="8">
+                                <input class="form-input" type="password" id="newPasswordConfirm" placeholder="Yeni şifre (tekrar)">
+                                <button class="btn btn-secondary" onclick="savePassword()">Şifreyi Güncelle</button>
+                            </div>
+                            <div id="passwordMessage" class="alert" style="margin-top:var(--space-2)"></div>
                         </div>
                     </div>
                 </div>
             `;
+
+            // File input change handler
+            document.getElementById('profileImageFile').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                document.getElementById('profileImageText').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('profileImageData').value = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
         });
 
         function saveUsername() {
@@ -115,7 +173,7 @@
             btn.disabled = true;
             btn.textContent = 'Kaydediliyor...';
             document.getElementById('imageMessage').style.display = 'none';
-            var val = document.getElementById('profileImageInput').value.trim();
+            var val = document.getElementById('profileImageData').value;
             onDBReady(function() {
                 var r = updateProfileImage(user.id, val);
                 var msg = document.getElementById('imageMessage');

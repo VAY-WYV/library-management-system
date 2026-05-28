@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane Yönetim Sistemi - Ana Sayfa</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
   </head>
   <body>
     <!-- Navigasyon, app.js tarafından otomatik oluşturulur -->
@@ -29,14 +29,16 @@
           kitap, anlık takip ve kolay yönetim.
         </p>
         <!-- Tıklanabilir resim - kataloğa yönlendirir -->
-        <a href="catalog.html">
+        <a href="catalog.html" style="display:inline-block;margin-top:var(--space-4)">
           <img
-            src="https://picsum.photos/seed/kutuphanegiris/400/200"
+            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=400&fit=crop&q=80"
             alt="Kütüphane girişi"
             style="
-              max-width: 100%;
+              width: 100%;
+              max-width: 700px;
+              height: auto;
               border-radius: 20px;
-              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+              box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
             "
           />
         </a>
@@ -64,6 +66,7 @@
 
       <!-- Hızlı Linkler -->
       <div
+        id="homeButtons"
         style="
           display: flex;
           gap: 12px;
@@ -73,8 +76,8 @@
         "
       >
         <a href="catalog.html" class="btn btn-primary">📋 Kataloğu Görüntüle</a>
-        <a href="login.html" class="btn btn-gold">🔑 Giriş Yap</a>
-        <a href="register.html" class="btn btn-terracotta">📝 Kayıt Ol</a>
+        <a href="login.html" class="btn btn-gold" id="homeLoginBtn">🔑 Giriş Yap</a>
+        <a href="register.html" class="btn btn-terracotta" id="homeRegisterBtn">📝 Kayıt Ol</a>
       </div>
     </div>
 
@@ -83,8 +86,8 @@
     <!-- JavaScript Kütüphaneleri -->
     <!-- sql.js: SQLite veritabanını tarayıcıda çalıştırır (WebAssembly) -->
     <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
-    <script src="js/database.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/database.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
     <script>
       // Ana sayfa istatistiklerini veritabanından doldur
       onDBReady(function () {
@@ -93,6 +96,12 @@
         document.getElementById("activeBorrows").textContent =
           getBorrowedCount();
       });
+
+      const currentUser = getCurrentUser();
+      if (currentUser) {
+        document.getElementById('homeLoginBtn').style.display = 'none';
+        document.getElementById('homeRegisterBtn').style.display = 'none';
+      }
     </script>
   </body>
 </html>

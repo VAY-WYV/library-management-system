@@ -206,15 +206,27 @@ function getBook(id) {
     return apiData('books', { id: id }) || null;
 }
 
-function addBook(title, author, isbn, category, year, copies, description) {
+function addBook(title, author, category, year, copies, description, coverImage) {
     return apiRequest('add_book', {
         title: title,
         author: author,
-        isbn: isbn,
         category: category,
         publish_year: year,
         copies: copies,
-        description: description
+        description: description,
+        cover_image: coverImage
+    });
+}
+
+function updateBook(id, title, author, category, year, description, coverImage) {
+    return apiRequest('update_book', {
+        id: id,
+        title: title,
+        author: author,
+        category: category,
+        publish_year: year,
+        description: description,
+        cover_image: coverImage
     });
 }
 

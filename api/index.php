@@ -92,6 +92,7 @@ try {
 
         case 'update_profile_image':
             require_fields($data, ['id']);
+            $db->exec("ALTER TABLE users MODIFY profile_image LONGTEXT");
             $stmt = $db->prepare('UPDATE users SET profile_image = ? WHERE id = ?');
             $stmt->execute([(string) ($data['profile_image'] ?? ''), (int) $data['id']]);
             json_response(['success' => true, 'message' => 'Profil resmi güncellendi!']);
@@ -131,21 +132,41 @@ try {
         case 'add_book':
             require_fields($data, ['title', 'author']);
             $copies = max(1, (int) ($data['copies'] ?? 1));
+            $db->exec("ALTER TABLE books MODIFY cover_image LONGTEXT");
             $stmt = $db->prepare('
-                INSERT INTO books (title, author, isbn, category, publish_year, copies_available, total_copies, description)
+                INSERT INTO books (title, author, category, publish_year, copies_available, total_copies, description, cover_image)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ');
             $stmt->execute([
                 $data['title'],
                 $data['author'],
-                $data['isbn'] ?? null,
                 $data['category'] ?? 'Genel',
                 $data['publish_year'] ?? null,
                 $copies,
                 $copies,
                 $data['description'] ?? '',
+                $data['cover_image'] ?? null,
             ]);
             json_response(['success' => true, 'message' => 'Kitap başarıyla eklendi!']);
+
+        case 'update_book':
+            require_fields($data, ['id', 'title', 'author']);
+            $db->exec("ALTER TABLE books MODIFY cover_image LONGTEXT");
+            $stmt = $db->prepare('
+                UPDATE books SET title = ?, author = ?, category = ?,
+                    publish_year = ?, description = ?, cover_image = ?
+                WHERE id = ?
+            ');
+            $stmt->execute([
+                $data['title'],
+                $data['author'],
+                $data['category'] ?? 'Genel',
+                $data['publish_year'] ? (int) $data['publish_year'] : null,
+                $data['description'] ?? '',
+                $data['cover_image'] ?? null,
+                (int) $data['id']
+            ]);
+            json_response(['success' => true, 'message' => 'Kitap güncellendi!']);
 
         case 'delete_book':
             require_fields($data, ['id']);

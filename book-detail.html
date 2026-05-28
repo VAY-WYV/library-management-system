@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kitap Detayı</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
     <header></header>
@@ -17,12 +17,11 @@
     </div>
 
     <footer></footer>
-    <script src="js/database.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/database.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
     <script>
         // Sayfa yüklendiğinde çalışır
         onDBReady(function() {
-            // URL'den kitap ID'sini al (örn: book-detail.html?id=3)
             const bookId = parseInt(getURLParameter('id'));
             const container = document.getElementById('bookDetail');
 
@@ -31,35 +30,17 @@
                 return;
             }
 
-            // getBook() database.js'de: SELECT * FROM books WHERE id = ?
             const book = getBook(bookId);
-
             if (!book) {
                 container.innerHTML = '<div class="alert alert-error">Kitap bulunamadı!</div>';
                 return;
             }
 
-            // Kullanıcı giriş yapmış mı?
             const user = getCurrentUser();
-            const cover = book.cover_image || 'https://picsum.photos/seed/kitap' + book.id + '/400/500';
+            const cover = book.cover_image || '';
+            const initials = (book.title || '').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+            const isAdmin = user && user.role === 'admin';
 
-            // ===== KÜÇÜK RESİM (thumbnail) ÖZELLİĞİ =====
-            // Aşağıdaki küçük resme tıklandığında büyük halini yeni sekmede açar.
-            // picsum.photos aynı seed ile farklı boyutlarda aynı görseli verir.
-            const thumbHTML = `
-                <div style="margin: 20px 0; text-align: center;">
-                    <p style="font-size: 0.9em; color: #666; margin-bottom: 8px;">
-                        📸 Küçük resme tıklayın, büyük halini görün:
-                    </p>
-                    <a href="https://picsum.photos/seed/kitap${book.id}/800/600" target="_blank" title="Büyük halini görmek için tıklayın">
-                        <img src="https://picsum.photos/seed/kitap${book.id}/200/200" 
-                             alt="${book.title} - Küçük Resim" 
-                             class="thumbnail-img">
-                    </a>
-                </div>
-            `;
-
-            // Kitap durumuna göre buton metni
             let actionBtn = '';
             if (user) {
                 if (book.copies_available > 0) {
@@ -72,46 +53,94 @@
                     actionBtn = `<button class="btn btn-danger" disabled>❌ Stokta Yok</button>`;
                 }
             } else {
-                actionBtn = `
-                    <a href="login.html" class="btn btn-gold">🔑 Giriş yaparak ödünç alın</a>
-                `;
+                actionBtn = `<a href="login.html" class="btn btn-gold">🔑 Giriş yaparak ödünç alın</a>`;
             }
 
-            // Kitap detay HTML'i
+            const avail = book.copies_available > 0 ? 'available' : 'borrowed';
             container.innerHTML = `
-                <h1 class="page-title">${book.title}</h1>
-
-                <div style="display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: start;">
-                    <!-- Sol: Kitap kapağı + thumbnail -->
-                    <div>
-                        <img src="${cover}" alt="${book.title}" style="width: 100%; border-radius: 16px; box-shadow: var(--shadow);">
-                        ${thumbHTML}
-                    </div>
-
-                    <!-- Sağ: Detay bilgileri -->
-                    <div class="card" style="margin-top: 0;">
-                        <p><strong>✍️ Yazar:</strong> ${book.author}</p>
-                        <p><strong>📅 Yayın Yılı:</strong> ${book.publish_year || 'Bilinmiyor'}</p>
-                        <p><strong>🏷️ Kategori:</strong> ${book.category || 'Genel'}</p>
-                        <p><strong>🔖 ISBN:</strong> ${book.isbn || 'Bilinmiyor'}</p>
-                        <p><strong>📦 Stok:</strong> ${book.copies_available} / ${book.total_copies} adet</p>
-                        <hr style="margin: 15px 0; border-color: var(--light-gray);">
-                        <h3 style="color: var(--deep-blue); font-size: 1.1em;">📖 Açıklama</h3>
-                        <p style="line-height: 1.6; color: #444;">${book.description || 'Açıklama bulunamadı.'}</p>
-                        <br>
-                        ${actionBtn}
-                        <div id="actionMessage" class="alert" style="margin-top: 10px;"></div>
+                <div class="page-header">
+                    <div class="page-header-inner">
+                        <div>
+                            <a href="catalog.html" class="btn btn-ghost btn-sm" style="margin-bottom:var(--space-3);display:inline-flex;gap:var(--space-1)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke:currentColor"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                                <span>Kataloğa Dön</span>
+                            </a>
+                            <h1 class="page-title">${book.title}</h1>
+                        </div>
+                        ${isAdmin ? `
+                        <div class="page-actions">
+                            <a href="edit-book.html?id=${book.id}" class="btn btn-secondary btn-sm">✏️ Düzenle</a>
+                            <button class="btn btn-danger btn-sm" onclick="deleteBookFunc(${book.id})">🗑️ Sil</button>
+                        </div>
+                        ` : ''}
                     </div>
                 </div>
 
-                <!-- Geri dönme bağlantısı -->
-                <div style="margin-top: 25px;">
-                    <a href="catalog.html" class="btn btn-primary">← Kataloğa Dön</a>
+                <div class="detail-grid">
+                    <div class="detail-cover">
+                        ${cover ? `<img class="book-cover-img" src="${cover}" alt="${book.title}">` : `
+                        <div class="book-cover-placeholder">
+                            <svg class="book-cover-icon" viewBox="0 0 24 24">
+                                <rect x="3" y="2" width="18" height="20" rx="2" ry="2"/>
+                                <line x1="9" y1="8" x2="15" y2="8"/>
+                                <line x1="9" y1="12" x2="15" y2="12"/>
+                                <line x1="9" y1="16" x2="13" y2="16"/>
+                            </svg>
+                            <span class="book-cover-initials">${initials}</span>
+                        </div>
+                        `}
+                    </div>
+
+                    <div>
+                        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap">
+                            <span class="badge ${avail === 'available' ? 'badge-success' : 'badge-warning'}">
+                                ${avail === 'available' ? 'Mevcut' : 'Ödünç'}
+                            </span>
+                            ${book.category ? `<span class="badge">${book.category}</span>` : ''}
+                            ${book.publish_year ? `<span class="badge">${book.publish_year}</span>` : ''}
+                        </div>
+
+                        <h2 style="font-size:var(--text-xl);font-weight:var(--font-weight-regular);color:var(--color-text-secondary);margin-bottom:var(--space-4)">
+                            ${book.author}
+                        </h2>
+
+                        <div class="detail-meta-grid">
+                            <div class="detail-meta-item">
+                                <span class="detail-meta-label">Kategori</span>
+                                <span class="detail-meta-value">${book.category || 'Genel'}</span>
+                            </div>
+                            <div class="detail-meta-item">
+                                <span class="detail-meta-label">Stok</span>
+                                <span class="detail-meta-value">${book.copies_available} / ${book.total_copies} adet</span>
+                            </div>
+                        </div>
+
+                        ${book.description ? `
+                        <div class="detail-description">
+                            <div class="detail-meta-label" style="margin-bottom:var(--space-2)">Açıklama</div>
+                            ${book.description}
+                        </div>
+                        ` : ''}
+
+                        <div style="margin-top:var(--space-6);display:flex;gap:var(--space-3);flex-wrap:wrap">
+                            ${actionBtn}
+                        </div>
+                        <div id="actionMessage" class="alert" style="margin-top:var(--space-3)"></div>
+                    </div>
                 </div>
             `;
         });
 
-        // Kitap ödünç alma fonksiyonu
+        function deleteBookFunc(bookId) {
+            if (!confirm('Bu kitabı silmek istediğinize emin misiniz?')) return;
+            const result = deleteBook(bookId);
+            if (result.success) {
+                window.location.href = 'catalog.html';
+            } else {
+                alert(result.message);
+            }
+        }
+
         function borrowBookFunc(bookId) {
             const user = getCurrentUser();
             if (!user) {
@@ -119,11 +148,6 @@
                 return;
             }
 
-            // borrowBook() database.js'de:
-            // 1. Stok kontrolü yapar
-            // 2. Daha önce alınmış mı kontrol eder
-            // 3. borrowed_books tablosuna INSERT yapar
-            // 4. books tablosunda copies_available azaltır
             onDBReady(function() {
                 const result = borrowBook(user.id, bookId);
                 const msgEl = document.getElementById('actionMessage');
@@ -131,7 +155,6 @@
                 if (result.success) {
                     msgEl.className = 'alert alert-success';
                     msgEl.textContent = result.message;
-                    // Sayfayı yenile (stok güncellensin)
                     setTimeout(() => location.reload(), 1500);
                 } else {
                     msgEl.className = 'alert alert-error';

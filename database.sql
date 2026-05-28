@@ -41,10 +41,11 @@ CREATE TABLE IF NOT EXISTS borrowed_books (
   INDEX idx_borrowed_book (book_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT IGNORE INTO users (username, email, password, full_name, role)
+INSERT INTO users (username, email, password, full_name, role)
 VALUES
   ('admin', 'admin@kutuphane.com', 'h6quw9w', 'Kütüphane Yöneticisi', 'admin'),
-  ('ogrenci', 'ogrenci@okul.edu.tr', 'hywrfq2', 'Ali Öğrenci', 'user');
+  ('ogrenci', 'ogrenci@okul.edu.tr', 'hywrfq2', 'Ali Öğrenci', 'user')
+ON DUPLICATE KEY UPDATE password = VALUES(password);
 
 INSERT IGNORE INTO books (title, author, isbn, category, publish_year, copies_available, total_copies, description)
 VALUES

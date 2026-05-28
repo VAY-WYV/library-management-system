@@ -1,7 +1,6 @@
 /**
- * ===== app.js - Ortak JavaScript İşlevleri =====
+ * app.js - Ortak JavaScript İşlevleri
  * 
- * Bu dosya tüm sayfalarda ortak olarak kullanılan işlevleri içerir:
  * 1. Navigasyon menüsü oluşturma
  * 2. Sayfa başı düğmesi (Back to Top)
  * 3. Mobil menü (hamburger)
@@ -10,16 +9,10 @@
 
 // ===== 1. NAVİGASYON MENÜSÜ =====
 
-/**
- * Sayfanın <header> etiketine navigasyon çubuğunu ekler.
- * Bu fonksiyon sayesinde her HTML sayfasında nav kodunu tekrar
- * yazmamıza gerek kalmaz - tek bir yerden yönetiriz.
- */
 function createNav() {
     const user = getCurrentUser();
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     
-    // Navigasyon linkleri - her sayfa için bir bağlantı
     const links = [
         { href: 'index.html', label: 'Ana Sayfa', icon: '🏠' },
         { href: 'catalog.html', label: 'Katalog', icon: '📚' },
@@ -28,7 +21,6 @@ function createNav() {
         { href: 'contact.html', label: 'İletişim', icon: '📞' }
     ];
     
-    // Kullanıcı giriş yapmışsa ek linkler
     if (user) {
         links.push({ href: 'profile.html', label: 'Profilim', icon: '👤' });
         links.push({ href: 'dashboard.html', label: 'Panelim', icon: '📊' });
@@ -38,15 +30,13 @@ function createNav() {
         }
     }
     
-    // Giriş/Çıkış linkleri
     if (user) {
         links.push({ href: '#', label: 'Çıkış (' + user.username + ')', icon: '🚪', onclick: 'logoutUser(); return false;' });
     } else {
         links.push({ href: 'login.html', label: 'Giriş', icon: '🔑' });
         links.push({ href: 'register.html', label: 'Kayıt', icon: '📝' });
     }
-    
-    // Nav HTML'ini oluştur
+
     let navHTML = `
         <nav class="navbar">
             <a href="index.html" class="nav-logo">📚 Kütüphane</a>
@@ -69,13 +59,11 @@ function createNav() {
         </nav>
     `;
     
-    // Sayfada <header> varsa içine ekle, yoksa body'nin başına ekle
     const header = document.querySelector('header');
     if (header) {
         header.innerHTML = navHTML;
     } else {
-        const body = document.body;
-        body.insertAdjacentHTML('afterbegin', navHTML);
+        document.body.insertAdjacentHTML('afterbegin', navHTML);
     }
 }
 
