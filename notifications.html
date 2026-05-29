@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphane - Bildirimler</title>
+    <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+    <header></header>
+
+    <div class="container">
+        <div class="page-header">
+            <div class="page-header-inner">
+                <div>
+                    <h1 class="page-title">🔔 Bildirimler</h1>
+                    <p class="page-subtitle">İletişim mesajları</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="messagesContainer">
+            <p style="text-align:center;color:var(--color-text-quaternary);padding:40px">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <footer></footer>
+    <script src="js/database.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+    <script>
+        onDBReady(function() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'admin') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            var msgs = getMessages();
+            var container = document.getElementById('messagesContainer');
+
+            if (msgs.length === 0) {
+                container.innerHTML = '<div class="card" style="text-align:center;padding:40px;color:var(--color-text-quaternary)">Henüz mesaj yok.</div>';
+                return;
+            }
+
+            var unread = msgs.filter(function(m) { return !m.is_read; });
+
+            var html = '<div style="margin-bottom:var(--space-4)"><strong>' + unread.length + ' okunmamış mesaj</strong> &middot; ' + msgs.length + ' toplam</div>';
+
+            msgs.forEach(function(m) {
+                var status = m.is_read
+                    ? '<span style="color:var(--color-text-quaternary);font-size:var(--text-xs)">📖 Okundu</span>'
+                    : '<span style="color:var(--terracotta);font-weight:600;font-size:var(--text-xs)">🔴 Yeni</span>';
+
+                html += '<div class="card" id="msg-' + m.id + '" style="' + (m.is_read ? '' : 'border-left:3px solid var(--terracotta)') + '">';
+                html += '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:var(--space-2)">';
+                html += '<div><strong>' + m.name + '</strong> <span style="color:var(--color-text-tertiary);font-size:var(--text-xs)">&lt;' + m.email + '&gt;</span></div>';
+                html += '<div style="text-align:right;flex-shrink:0">' + status + '<br><span style="color:var(--color-text-quaternary);font-size:var(--text-xs)">' + formatDate(m.created_at) + '</span></div>';
+                html += '</div>';
+                html += '<div style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-1)"><strong>Konu:</strong> ' + m.subject + '</div>';
+                html += '<div style="font-size:var(--text-sm);color:var(--color-text-primary);line-height:var(--leading-relaxed)">' + m.message + '</div>';
+                if (!m.is_read) {
+                    html += '<div style="margin-top:var(--space-3)"><button class="btn btn-sm btn-ghost" onclick="markRead(' + m.id + ')">📖 Okundu İşaretle</button></div>';
+                }
+                html += '</div>';
+            });
+
+            container.innerHTML = html;
+        });
+
+        function markRead(id) {
+            var result = apiRequest('mark_message_read', { id: id });
+            if (result.success) {
+                var card = document.getElementById('msg-' + id);
+                if (card) {
+                    card.style.borderLeft = 'none';
+                    card.querySelector('button').remove();
+                    card.querySelector('span').outerHTML = '<span style="color:var(--color-text-quaternary);font-size:var(--text-xs)">📖 Okundu</span>';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

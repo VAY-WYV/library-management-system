@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - İletişim</title>
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
     <header></header>
@@ -17,7 +17,7 @@
             <!-- Sol: İletişim formu -->
             <div class="card">
                 <h3 style="color: var(--deep-blue); margin-bottom: 15px;">📝 Bize Mesaj Gönderin</h3>
-                <form id="contactForm" onsubmit="return handleContact(event)">
+                <form id="contactForm">
                     <div class="form-group">
                         <label for="contactName">Adınız</label>
                         <input type="text" id="contactName" placeholder="Adınız" required>
@@ -92,19 +92,33 @@
     </div>
 
     <footer></footer>
-    <script src="js/database.js?v=3"></script>
-    <script src="js/app.js?v=3"></script>
+    <script src="js/database.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
     <script>
-        function handleContact(e) {
-            // Form gönderimini simüle eder (gerçek backend olmadığı için)
-            // Normalde bu veriler bir backend API'sine gönderilir
-            showMessage('contactMessageAlert', 
-                '✅ Mesajınız alınmıştır. En kısa sürede size dönüş yapacağız.', 'success');
-            
-            // Formu temizle
-            document.getElementById('contactForm').reset();
-            return false; // Sayfanın yenilenmesini engelle
-        }
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showMessage('contactMessageAlert', 'Lütfen tüm alanları doldurun.', 'error');
+                return;
+            }
+
+            onDBReady(function() {
+                const result = sendMessage(name, email, subject, message);
+                if (result.success) {
+                    showMessage('contactMessageAlert', '✅ Mesajınız alınmıştır. En kısa sürede size dönüş yapacağız.', 'success');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    showMessage('contactMessageAlert', result.message, 'error');
+                }
+            });
+        });
+        });
     </script>
 </body>
 </html>

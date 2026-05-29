@@ -250,7 +250,7 @@ try {
             require_fields($_GET, ['user_id']);
             $stmt = $db->prepare('
                 SELECT bb.id AS borrowed_id, bb.borrow_date, bb.due_date, bb.return_date,
-                       b.id AS book_id, b.title, b.author, b.isbn, b.cover_image
+                        b.id AS book_id, b.title, b.author, b.cover_image
                 FROM borrowed_books bb
                 JOIN books b ON bb.book_id = b.id
                 WHERE bb.user_id = ?
@@ -263,7 +263,7 @@ try {
             require_fields($_GET, ['user_id']);
             $stmt = $db->prepare('
                 SELECT bb.id AS borrowed_id, bb.borrow_date, bb.due_date,
-                       b.id AS book_id, b.title, b.author, b.isbn
+                        b.id AS book_id, b.title, b.author
                 FROM borrowed_books bb
                 JOIN books b ON bb.book_id = b.id
                 WHERE bb.user_id = ? AND bb.return_date IS NULL
@@ -291,6 +291,34 @@ try {
                 ORDER BY created_at DESC
             ')->fetchAll();
             json_response(['success' => true, 'data' => $rows]);
+
+        case 'send_message':
+            require_fields($data, ['name', 'email', 'subject', 'message']);
+            $stmt = $db->prepare('
+                INSERT INTO contact_messages (name, email, subject, message)
+                VALUES (?, ?, ?, ?)
+            ');
+            $stmt->execute([
+                $data['name'],
+                $data['email'],
+                $data['subject'],
+                $data['message']
+            ]);
+            json_response(['success' => true, 'message' => 'Mesajınız alındı!']);
+
+        case 'get_messages':
+            $rows = $db->query('
+                SELECT id, name, email, subject, message, created_at, is_read
+                FROM contact_messages
+                ORDER BY created_at DESC
+            ')->fetchAll();
+            json_response(['success' => true, 'data' => $rows]);
+
+        case 'mark_message_read':
+            require_fields($data, ['id']);
+            $stmt = $db->prepare('UPDATE contact_messages SET is_read = 1 WHERE id = ?');
+            $stmt->execute([(int) $data['id']]);
+            json_response(['success' => true, 'message' => 'Okundu olarak işaretlendi.']);
 
         default:
             json_response(['success' => false, 'message' => 'Bilinmeyen işlem.'], 404);

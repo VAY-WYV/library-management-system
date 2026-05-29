@@ -27,6 +27,7 @@ function createNav() {
         links.push({ href: 'my-books.html', label: 'Kitaplarım', icon: '📖' });
         if (user.role === 'admin') {
             links.push({ href: 'admin.html', label: 'Yönetim', icon: '⚙️' });
+            links.push({ href: 'notifications.html', label: 'Bildirimler', icon: '🔔' });
         }
     }
     
@@ -112,6 +113,7 @@ function createFooter() {
         `;
         if (user.role === 'admin') {
             footerHTML += `<a href="admin.html">Yönetim</a>`;
+            footerHTML += `<a href="notifications.html">Bildirimler</a>`;
         }
     } else {
         footerHTML += `
@@ -217,14 +219,6 @@ function showMessage(elementId, message, type) {
         el.className = 'alert alert-' + type;
         el.style.display = 'block';
     }
-}
-
-/**
- * İlk harfi büyük yapar.
- */
-function capitalize(str) {
-    if (!str) return '';
-    return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 /**

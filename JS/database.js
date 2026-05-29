@@ -146,37 +146,12 @@ function isAdmin() {
     return user && user.role === 'admin';
 }
 
-function requireAuth() {
-    if (!isLoggedIn()) window.location.href = 'login.html';
-}
-
-function requireAdmin() {
-    if (!isAdmin()) window.location.href = 'index.html';
-}
-
 function queryOne(sql, params) {
-    const normalized = String(sql || '').toLowerCase().replace(/\s+/g, ' ');
-
-    if (normalized.includes('from users') && normalized.includes('where id = ?')) {
-        const user = apiData('user', { id: params && params[0] });
-        return user || null;
-    }
-
-    return null;
-}
-
-function queryAll() {
-    return [];
+    return apiData('user', { id: params && params[0] });
 }
 
 function updateUsername(userId, newUsername) {
     const response = apiRequest('update_username', { id: userId, username: newUsername });
-    if (response.success) refreshStoredUser(userId);
-    return response;
-}
-
-function updateEmail(userId, newEmail) {
-    const response = apiRequest('update_email', { id: userId, email: newEmail });
     if (response.success) refreshStoredUser(userId);
     return response;
 }
@@ -297,6 +272,25 @@ function initDatabase() {
         console.error(response.message);
     }
     finishDBReady();
+}
+
+function sendMessage(name, email, subject, message) {
+    return apiRequest('send_message', {
+        name: name,
+        email: email,
+        subject: subject,
+        message: message
+    });
+}
+
+function getMessages() {
+    const response = apiRequest('get_messages');
+    return response.data || [];
+}
+
+function getUnreadMessageCount() {
+    const msgs = getMessages();
+    return msgs.filter(function(m) { return !m.is_read; }).length;
 }
 
 initDatabase();

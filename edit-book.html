@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kütüphane - Kitap Düzenle</title>
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
     <header></header>
@@ -16,8 +16,8 @@
     </div>
 
     <footer></footer>
-    <script src="js/database.js?v=3"></script>
-    <script src="js/app.js?v=3"></script>
+    <script src="js/database.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
     <script>
         onDBReady(function() {
             const bookId = parseInt(getURLParameter('id'));
@@ -64,7 +64,7 @@
                                 </div>
                             </div>
 
-                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
                                 <div class="form-group">
                                     <label class="form-label" for="editCategory">Kategori</label>
                                     <input class="form-input" id="editCategory" value="${(book.category || '').replace(/"/g, '&quot;')}">
@@ -72,10 +72,6 @@
                                 <div class="form-group">
                                     <label class="form-label" for="editYear">Yayın Yılı</label>
                                     <input class="form-input" id="editYear" type="number" value="${book.publish_year || ''}">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="editCopies">Stok Adedi</label>
-                                    <input class="form-input" id="editCopies" type="number" value="${book.total_copies || 1}" min="0">
                                 </div>
                             </div>
 
