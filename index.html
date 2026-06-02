@@ -29,7 +29,10 @@
           kitap, anlık takip ve kolay yönetim.
         </p>
         <!-- Tıklanabilir resim - kataloğa yönlendirir -->
-        <a href="catalog.html" style="display:inline-block;margin-top:var(--space-4)">
+        <a
+          href="catalog.html"
+          style="display: inline-block; margin-top: var(--space-4)"
+        >
           <img
             src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=400&fit=crop&q=80"
             alt="Kütüphane girişi"
@@ -44,7 +47,6 @@
         </a>
       </div>
 
-      <!-- İstatistikler - DB'den dinamik (database.js ile doldurulur) -->
       <div class="stats" id="homeStats">
         <div class="stat-box">
           <div class="number" id="totalBooks">0</div>
@@ -54,7 +56,7 @@
           <div class="number" id="totalUsers">0</div>
           <div class="label">Üye Sayısı</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" id="activeBorrowsBox" style="display:none">
           <div class="number" id="activeBorrows">0</div>
           <div class="label">Ödünç Kitaplar</div>
         </div>
@@ -76,32 +78,36 @@
         "
       >
         <a href="catalog.html" class="btn btn-primary">📋 Kataloğu Görüntüle</a>
-        <a href="login.html" class="btn btn-gold" id="homeLoginBtn">🔑 Giriş Yap</a>
-        <a href="register.html" class="btn btn-terracotta" id="homeRegisterBtn">📝 Kayıt Ol</a>
+        <a href="login.html" class="btn btn-gold" id="homeLoginBtn"
+          >🔑 Giriş Yap</a
+        >
+        <a href="register.html" class="btn btn-terracotta" id="homeRegisterBtn"
+          >📝 Kayıt Ol</a
+        >
       </div>
     </div>
 
     <footer></footer>
 
     <!-- JavaScript Kütüphaneleri -->
-    <!-- sql.js: SQLite veritabanını tarayıcıda çalıştırır (WebAssembly) -->
     <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-      // Ana sayfa istatistiklerini veritabanından doldur
+      const currentUser = getCurrentUser();
+
+      if (currentUser) {
+        document.getElementById("homeLoginBtn").style.display = "none";
+        document.getElementById("homeRegisterBtn").style.display = "none";
+        document.getElementById("activeBorrowsBox").style.display = "block";
+      }
+
       onDBReady(function () {
         document.getElementById("totalBooks").textContent = getBookCount();
         document.getElementById("totalUsers").textContent = getUserCount();
         document.getElementById("activeBorrows").textContent =
           getBorrowedCount();
       });
-
-      const currentUser = getCurrentUser();
-      if (currentUser) {
-        document.getElementById('homeLoginBtn').style.display = 'none';
-        document.getElementById('homeRegisterBtn').style.display = 'none';
-      }
     </script>
   </body>
 </html>

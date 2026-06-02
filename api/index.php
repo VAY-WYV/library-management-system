@@ -211,6 +211,13 @@ try {
                 json_response(['success' => false, 'message' => 'Kitap şu an ödünç verilemiyor!']);
             }
 
+            $stmt = $db->prepare('SELECT COUNT(*) FROM borrowed_books WHERE user_id = ? AND return_date IS NULL');
+            $stmt->execute([$userId]);
+            if ((int) $stmt->fetchColumn() >= 4) {
+                $db->rollBack();
+                json_response(['success' => false, 'message' => 'En fazla 4 kitap ödünç alabilirsiniz!']);
+            }
+
             $stmt = $db->prepare('SELECT id FROM borrowed_books WHERE user_id = ? AND book_id = ? AND return_date IS NULL');
             $stmt->execute([$userId, $bookId]);
             if ($stmt->fetch()) {
