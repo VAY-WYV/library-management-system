@@ -64,17 +64,6 @@ try {
             $stmt->execute([$data['username'], (int) $data['id']]);
             json_response(['success' => true, 'message' => 'Kullanıcı adı güncellendi!']);
 
-        case 'update_email':
-            require_fields($data, ['id', 'email']);
-            $stmt = $db->prepare('SELECT id FROM users WHERE email = ? AND id != ?');
-            $stmt->execute([$data['email'], (int) $data['id']]);
-            if ($stmt->fetch()) {
-                json_response(['success' => false, 'message' => 'Bu e-posta zaten kullanılıyor!']);
-            }
-            $stmt = $db->prepare('UPDATE users SET email = ? WHERE id = ?');
-            $stmt->execute([$data['email'], (int) $data['id']]);
-            json_response(['success' => true, 'message' => 'E-posta güncellendi!']);
-
         case 'update_password':
             require_fields($data, ['id', 'old_password', 'new_password']);
             $stmt = $db->prepare('SELECT password FROM users WHERE id = ?');

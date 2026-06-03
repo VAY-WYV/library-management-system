@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Giriş Yap</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -49,21 +48,18 @@
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-        // Giriş formu gönderildiğinde
         document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Sayfanın yenilenmesini engeller
+            e.preventDefault(); 
             
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
 
-            // loginUser() database.js'de tanımlıdır
-            // SQLite veritabanında kullanıcıyı arar, şifreyi hash'leyerek karşılaştırır
+            
             onDBReady(function() {
                 const result = loginUser(username, password);
                 
                 if (result.success) {
                     showMessage('message', result.message, 'success');
-                    // 1 saniye sonra ana sayfaya yönlendir
                     setTimeout(() => {
                         window.location.href = 'index.html';
                     }, 1000);
@@ -73,7 +69,6 @@
             });
         });
 
-        // Zaten giriş yapmışsa ana sayfaya yönlendir
         if (isLoggedIn()) {
             window.location.href = 'index.html';
         }

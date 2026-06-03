@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kitaplarım</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -13,7 +12,6 @@
     <div class="container">
         <h1 class="page-title">📚 Kitaplarım</h1>
 
-        <!-- Tüm ödünç geçmişi -->
         <div id="allMyBooks">
             <p style="text-align: center; color: #888; padding: 20px;">Yükleniyor...</p>
         </div>
@@ -23,16 +21,13 @@
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-        // Giriş kontrolü
         const user = getCurrentUser();
         if (!user) {
             window.location.href = 'login.html';
         }
 
         onDBReady(function() {
-            // getUserBorrowedBooks() database.js'de:
-            // JOIN ile books ve borrowed_books tablolarını birleştirir
-            // Kullanıcının tüm ödünç geçmişini getirir
+            
             const books = getUserBorrowedBooks(user.id);
             const container = document.getElementById('allMyBooks');
 
@@ -47,7 +42,6 @@
                 return;
             }
 
-            // Tablo görünümü
             let html = `
                 <div class="table-container">
                     <table>

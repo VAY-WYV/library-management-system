@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kitap Detayı</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -20,7 +19,6 @@
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-        // Sayfa yüklendiğinde çalışır
         onDBReady(function() {
             const bookId = parseInt(getURLParameter('id'));
             const container = document.getElementById('bookDetail');

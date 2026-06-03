@@ -1,9 +1,3 @@
-/**
- * database.js - MySQL API adapter for the XAMPP/PHP backend.
- *
- * The HTML pages still call the same functions as before. This file now sends
- * those calls to api/index.php instead of running SQLite inside the browser.
- */
 
 let dbReady = false;
 const dbCallbacks = [];
@@ -141,13 +135,8 @@ function isLoggedIn() {
     return getCurrentUser() !== null;
 }
 
-function isAdmin() {
-    const user = getCurrentUser();
-    return user && user.role === 'admin';
-}
-
-function queryOne(sql, params) {
-    return apiData('user', { id: params && params[0] });
+function getUserById(userId) {
+    return apiData('user', { id: userId });
 }
 
 function updateUsername(userId, newUsername) {
@@ -286,11 +275,6 @@ function sendMessage(name, email, subject, message) {
 function getMessages() {
     const response = apiRequest('get_messages');
     return response.data || [];
-}
-
-function getUnreadMessageCount() {
-    const msgs = getMessages();
-    return msgs.filter(function(m) { return !m.is_read; }).length;
 }
 
 initDatabase();

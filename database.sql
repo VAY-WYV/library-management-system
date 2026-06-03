@@ -19,7 +19,6 @@ CREATE TABLE IF NOT EXISTS books (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
   author VARCHAR(255) NOT NULL,
-  isbn VARCHAR(80) UNIQUE,
   category VARCHAR(120) DEFAULT 'Genel',
   publish_year INT,
   copies_available INT DEFAULT 1,
@@ -47,20 +46,20 @@ VALUES
   ('ogrenci', 'ogrenci@okul.edu.tr', 'hywrfq2', 'Ali Öğrenci', 'user')
 ON DUPLICATE KEY UPDATE password = VALUES(password);
 
-INSERT IGNORE INTO books (title, author, isbn, category, publish_year, copies_available, total_copies, description)
+INSERT IGNORE INTO books (title, author, category, publish_year, copies_available, total_copies, description)
 VALUES
-  ('Suç ve Ceza', 'Fyodor Dostoyevski', '978-975-07-1001-2', 'Roman', 1866, 3, 3, 'Rus edebiyatının başyapıtı. Raskolnikov''un işlediği cinayet ve ardından yaşadığı psikolojik çöküşü anlatır.'),
-  ('Sefiller', 'Victor Hugo', '978-975-07-1002-9', 'Roman', 1862, 2, 2, 'Jean Valjean''ın adalet, ahlak ve kurtuluş arayışını konu alan görkemli bir eser.'),
-  ('1984', 'George Orwell', '978-975-07-1003-6', 'Bilim Kurgu', 1949, 4, 4, 'Distopik bir gelecekte Büyük Birader''in gözetimindeki totaliter bir düzeni anlatır.'),
-  ('Kürk Mantolu Madonna', 'Sabahattin Ali', '978-975-07-1004-3', 'Roman', 1943, 5, 5, 'Raif Efendi''nin geçmişte yaşadığı gizemli bir aşk hikayesini konu alır.'),
-  ('Fareler ve İnsanlar', 'John Steinbeck', '978-975-07-1005-0', 'Roman', 1937, 2, 2, 'Büyük Buhran döneminde iki gezgin işçinin dostluğunu ve hayallerini anlatır.'),
-  ('Simyacı', 'Paulo Coelho', '978-975-07-1006-7', 'Kişisel Gelişim', 1988, 3, 3, 'Endülüslü bir çobanın Mısır''daki hazinesini arama yolculuğu.'),
-  ('Hayvan Çiftliği', 'George Orwell', '978-975-07-1007-4', 'Siyaset', 1945, 4, 4, 'Hayvanların yönettiği bir çiftlikte totalitarizmin yükselişini hicveden alegorik roman.'),
-  ('Don Kişot', 'Miguel de Cervantes', '978-975-07-1008-1', 'Roman', 1605, 2, 2, 'Yel değirmenlerine savaş açan hayalperest bir şövalyenin maceraları.'),
-  ('Yüz Yıllık Yalnızlık', 'Gabriel García Márquez', '978-975-07-1009-8', 'Roman', 1967, 2, 2, 'Macondo kasabasında Buendía ailesinin yedi kuşaklık hikayesi.'),
-  ('Küçük Prens', 'Antoine de Saint-Exupéry', '978-975-07-1010-4', 'Çocuk', 1943, 6, 6, 'Bir pilotun çölde tanıştığı küçük bir prensin hikayesi.'),
-  ('Savaş ve Barış', 'Lev Tolstoy', '978-975-07-1011-1', 'Tarihi Roman', 1869, 1, 1, 'Napolyon Savaşları sırasında Rus aristokrasisinin destansı hikayesi.'),
-  ('Şeker Portakalı', 'José Mauro de Vasconcelos', '978-975-07-1012-8', 'Roman', 1968, 3, 3, 'Brezilyalı küçük Zezé''nin yoksulluk ve hayal gücüyle dolu dokunaklı hikayesi.');
+  ('Suç ve Ceza', 'Fyodor Dostoyevski', 'Roman', 1866, 3, 3, 'Rus edebiyatının başyapıtı. Raskolnikov''un işlediği cinayet ve ardından yaşadığı psikolojik çöküşü anlatır.'),
+  ('Sefiller', 'Victor Hugo', 'Roman', 1862, 2, 2, 'Jean Valjean''ın adalet, ahlak ve kurtuluş arayışını konu alan görkemli bir eser.'),
+  ('1984', 'George Orwell', 'Bilim Kurgu', 1949, 4, 4, 'Distopik bir gelecekte Büyük Birader''in gözetimindeki totaliter bir düzeni anlatır.'),
+  ('Kürk Mantolu Madonna', 'Sabahattin Ali', 'Roman', 1943, 5, 5, 'Raif Efendi''nin geçmişte yaşadığı gizemli bir aşk hikayesini konu alır.'),
+  ('Fareler ve İnsanlar', 'John Steinbeck', 'Roman', 1937, 2, 2, 'Büyük Buhran döneminde iki gezgin işçinin dostluğunu ve hayallerini anlatır.'),
+  ('Simyacı', 'Paulo Coelho', 'Kişisel Gelişim', 1988, 3, 3, 'Endülüslü bir çobanın Mısır''daki hazinesini arama yolculuğu.'),
+  ('Hayvan Çiftliği', 'George Orwell', 'Siyaset', 1945, 4, 4, 'Hayvanların yönettiği bir çiftlikte totalitarizmin yükselişini hicveden alegorik roman.'),
+  ('Don Kişot', 'Miguel de Cervantes', 'Roman', 1605, 2, 2, 'Yel değirmenlerine savaş açan hayalperest bir şövalyenin maceraları.'),
+  ('Yüz Yıllık Yalnızlık', 'Gabriel García Márquez', 'Roman', 1967, 2, 2, 'Macondo kasabasında Buendía ailesinin yedi kuşaklık hikayesi.'),
+  ('Küçük Prens', 'Antoine de Saint-Exupéry', 'Çocuk', 1943, 6, 6, 'Bir pilotun çölde tanıştığı küçük bir prensin hikayesi.'),
+  ('Savaş ve Barış', 'Lev Tolstoy', 'Tarihi Roman', 1869, 1, 1, 'Napolyon Savaşları sırasında Rus aristokrasisinin destansı hikayesi.'),
+  ('Şeker Portakalı', 'José Mauro de Vasconcelos', 'Roman', 1968, 3, 3, 'Brezilyalı küçük Zezé''nin yoksulluk ve hayal gücüyle dolu dokunaklı hikayesi.');
 
 CREATE TABLE IF NOT EXISTS contact_messages (
   id INT AUTO_INCREMENT PRIMARY KEY,

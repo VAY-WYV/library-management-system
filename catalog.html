@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kitap Kataloğu</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -30,7 +29,6 @@
             </div>
         </div>
 
-        <!-- Kitapların listeleneceği alan -->
         <div id="bookContainer">
             <p style="text-align: center; color: var(--color-text-quaternary); padding: var(--space-10);">Kitaplar yükleniyor...</p>
         </div>
@@ -40,13 +38,11 @@
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-        // Veritabanından kitapları al ve ekranda göster
         function searchBooks() {
             const searchTerm = document.getElementById('searchInput').value;
             const container = document.getElementById('bookContainer');
 
-            // getBooks() database.js'de tanımlı
-            // SQL: SELECT * FROM books WHERE title LIKE ? OR author LIKE ? ORDER BY title
+          
             const books = getBooks(searchTerm);
 
             if (books.length === 0) {
@@ -54,7 +50,6 @@
                 return;
             }
 
-            // Her kitap için bir kart oluştur
             let html = '<div class="book-grid">';
             books.forEach(book => {
                 const cover = book.cover_image || '';
@@ -94,7 +89,6 @@
             container.innerHTML = html;
         }
 
-        // DB hazır olunca kitapları yükle
         onDBReady(function() {
             searchBooks();
         });

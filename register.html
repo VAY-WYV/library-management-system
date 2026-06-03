@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kayıt Ol</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -77,15 +76,12 @@
                 return;
             }
 
-            // Veritabanı hazır olunca kaydı yap
             onDBReady(function() {
-                // registerUser() database.js'de tanımlı
-                // SQLite'a INSERT sorgusu gönderir
+                
                 const result = registerUser(username, email, password, fullName);
 
                 if (result.success) {
                     showMessage('message', result.message, 'success');
-                    // 1.5 saniye sonra giriş sayfasına yönlendir
                     setTimeout(() => {
                         window.location.href = 'login.html';
                     }, 1500);
@@ -95,7 +91,6 @@
             });
         });
 
-        // Zaten giriş yapmışsa ana sayfaya yönlendir
         if (isLoggedIn()) {
             window.location.href = 'index.html';
         }

@@ -1,11 +1,3 @@
-/**
- * app.js - Ortak JavaScript İşlevleri
- *
- * 1. Navigasyon menüsü oluşturma
- * 2. Sayfa başı düğmesi (Back to Top)
- * 3. Mobil menü (hamburger)
- * 4. Sayfa özel işlevleri
- */
 
 // ===== 1. NAVİGASYON MENÜSÜ =====
 
@@ -78,21 +70,11 @@ function createNav() {
   }
 }
 
-/**
- * Mobil menüyü açıp kapatır (hamburger menü).
- */
-function toggleMenu() {
-  const nav = document.getElementById("navLinks");
-  if (nav) {
-    nav.classList.toggle("show");
-  }
-}
 
 // ===== 2. FOOTER OLUŞTURMA =====
 
 /**
- * Sayfanın sonuna Endülüs temalı footer ekler.
- * Tüm sayfalarda tutarlı bir footer görünümü sağlar.
+  Tüm sayfalarda tutarlı bir footer görünümü sağlar.
  */
 function createFooter() {
   const user = getCurrentUser();
@@ -148,7 +130,6 @@ function createFooter() {
         </footer>
     `;
 
-  // <footer> etiketi varsa içini doldur, yoksa body sonuna ekle
   const footerEl = document.querySelector("footer");
   if (footerEl) {
     footerEl.outerHTML = footerHTML;
@@ -159,12 +140,7 @@ function createFooter() {
 
 // ===== 3. SAYFA BAŞI (BACK TO TOP) DÜĞMESİ =====
 
-/**
- * Sayfa başı düğmesini oluşturur ve kaydırma olayını dinler.
- * Kullanıcı 300px'den fazla aşağı kaydırdığında düğme görünür olur.
- */
 function createBackToTop() {
-  // Düğme HTML'ini body'nin sonuna ekle
   const btn = document.createElement("button");
   btn.id = "backToTop";
   btn.innerHTML = "⬆";
@@ -174,7 +150,6 @@ function createBackToTop() {
   };
   document.body.appendChild(btn);
 
-  // Kaydırma olayını dinle
   window.onscroll = function () {
     if (
       document.body.scrollTop > 300 ||
@@ -189,20 +164,12 @@ function createBackToTop() {
 
 // ===== 4. GENEL SAYFA BAŞLATMA =====
 
-/**
- * Sayfa yüklendiğinde çalışacak ortak başlatma işlemleri.
- * document.addEventListener('DOMContentLoaded', ...) ile sayfa
- * hazır olduğunda tetiklenir.
- */
+
 document.addEventListener("DOMContentLoaded", function () {
-  // Navigasyonu oluştur
   createNav();
 
-  // Footer'ı oluştur (sayfada <footer> varsa onu kullan, yoksa ekle)
   createFooter();
 
-  // Sayfanın uzun olup olmadığını kontrol et ve Back to Top ekle
-  // Eğer sayfa içeriği ekran yüksekliğinden büyükse düğmeyi göster
   setTimeout(() => {
     if (document.body.scrollHeight > window.innerHeight) {
       createBackToTop();
@@ -223,7 +190,7 @@ function getURLParameter(name) {
 }
 
 /**
- * localStorage'dan veritabanı durumuna göre mesaj gösterir.
+  localStorage'dan veritabanı durumuna göre mesaj gösterir.
  */
 function showMessage(elementId, message, type) {
   const el = document.getElementById(elementId);
@@ -235,7 +202,7 @@ function showMessage(elementId, message, type) {
 }
 
 /**
- * Tarihi formatlar (GG.AA.YYYY).
+  Tarihi formatlar (GG.AA.YYYY).
  */
 function formatDate(dateStr) {
   if (!dateStr) return "-";
@@ -244,7 +211,7 @@ function formatDate(dateStr) {
 }
 
 /**
- * Vade tarihi geçmiş mi kontrol eder.
+  Vade tarihi geçmiş mi kontrol eder.
  */
 function isOverdue(dueDateStr) {
   if (!dueDateStr) return false;
@@ -252,3 +219,9 @@ function isOverdue(dueDateStr) {
   const now = new Date();
   return due < now;
 }
+
+function toggleMenu() {
+  const el = document.getElementById('navLinks');
+  if (el) el.classList.toggle('show');
+}
+

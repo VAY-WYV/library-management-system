@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Benzersiz başlık (dosya adından farklı) -->
     <title>Kütüphane - Kullanıcı Paneli</title>
     <link rel="stylesheet" href="css/style.css?v=6">
 </head>
@@ -13,10 +12,8 @@
     <div class="container">
         <h1 class="page-title">👤 Kullanıcı Panelim</h1>
 
-        <!-- Kullanıcı bilgileri -->
         <div id="userInfo"></div>
 
-        <!-- Aktif ödünç kitaplar -->
         <h2 class="page-title" style="font-size: 1.3em;">📖 Aktif Ödünç Kitaplarım</h2>
         <div id="myActiveBooks">
             <p style="text-align: center; color: #888; padding: 20px;">Yükleniyor...</p>
@@ -27,18 +24,15 @@
     <script src="js/database.js?v=4"></script>
     <script src="js/app.js?v=4"></script>
     <script>
-        // Giriş yapmamış kullanıcıyı login'e yönlendir
         const user = getCurrentUser();
         if (!user) {
             window.location.href = 'login.html';
         }
 
         onDBReady(function() {
-            // Veritabanından güncel profil resmini al
-            const dbUser = queryOne('SELECT profile_image FROM users WHERE id = ?', [user.id]);
+            const dbUser = getUserById(user.id);
             const hasPic = dbUser && dbUser.profile_image && dbUser.profile_image.trim() !== '';
 
-            // Kullanıcı bilgi kartı
             document.getElementById('userInfo').innerHTML = `
                 <div class="card" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
                     ${hasPic
@@ -60,7 +54,6 @@
                 </div>
             `;
 
-            // Aktif ödünç kitapları getir
             const activeBooks = getUserActiveBorrows(user.id);
             const container = document.getElementById('myActiveBooks');
 
@@ -101,7 +94,6 @@
             }
         });
 
-        // Kitap iade fonksiyonu
         function returnBookFunc(borrowedId) {
             if (!confirm('Kitabı iade etmek istediğinize emin misiniz?')) return;
 
