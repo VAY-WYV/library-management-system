@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PROJE RAPORU: KÜTÜPHANE YÖNETİM SİSTEMİ</title>
+    <style>
+      @media print {
+        body {
+          background-color: #ffffff;
+          color: #000000;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        margin: 40px auto;
+        max-width: 800px;
+        line-height: 1.6;
+        color: #333333;
+        background-color: #fafafa;
+        padding: 20px;
+      }
+      .container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      }
+      h1 {
+        font-size: 16pt;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+      h2 {
+        font-size: 14pt;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 30px;
+        color: #555555;
+      }
+      h3 {
+        font-size: 12pt;
+        font-weight: bold;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #dddddd;
+        padding-bottom: 5px;
+      }
+      h4 {
+        font-size: 11pt;
+        font-weight: bold;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+      p {
+        font-size: 11pt;
+        text-align: justify;
+        text-justify: inter-word;
+        margin-bottom: 15px;
+      }
+      ul {
+        font-size: 11pt;
+        text-align: justify;
+        margin-bottom: 15px;
+      }
+      li {
+        margin-bottom: 5px;
+      }
+      pre,
+      code {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 11pt;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+      pre {
+        display: block;
+        padding: 15px;
+        margin: 15px 0;
+        overflow-x: auto;
+        border: 1px solid #e0e0e0;
+        background-color: #fcfcfc;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 11pt;
+      }
+      th,
+      td {
+        border: 1px solid #dddddd;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #eeeeee;
+        margin: 20px 0;
+      }
+      .print-btn {
+        display: block;
+        width: 200px;
+        margin: 0 auto 20px auto;
+        padding: 10px 20px;
+        background-color: #1a2a4a;
+        color: #ffffff;
+        text-align: center;
+        border: none;
+        border-radius: 4px;
+        font-size: 11pt;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="print-btn no-print" onclick="window.print()">
+      Yazdır / PDF Olarak Kaydet
+    </button>
+
+    <div class="container">
+      <h1>PROJE RAPORU: KÜTÜPHANE YÖNETİM SİSTEMİ 📚</h1>
+      <h2>Library Management System</h2>
+
+      <hr />
+
+      <h3>1. Giriş</h3>
+      <p>
+        Bu proje, kütüphanelerdeki kitap ve kullanıcı yönetimi süreçlerini
+        kolaylaştırmak ve dijitalleştirmek amacıyla geliştirilmiş web tabanlı
+        entegre bir Kütüphane Yönetim Sistemidir (Library Management System).
+        Sistem, kullanıcıların kitapları elektronik ortamda incelemesine, ödünç
+        almasına ve iade etmesine olanak tanırken; yöneticiye (Admin) içerik,
+        kullanıcı ve gelen mesajları yönetebileceği tam yetkili bir kontrol
+        paneli sunmaktadır. Kullanıcı arayüzü, Endülüs mimarisinden (Endülüs
+        Mimarisi) ilham alınarak derin mavi, altın sarısı ve kiremit rengi
+        (Terracotta) tonlarıyla estetik ve kurumsal bir kimlikte tasarlanmıştır.
+      </p>
+
+      <hr />
+
+      <h3>2. Kullanılan Teknolojiler</h3>
+      <p>
+        Projede, kullanıcılara sorunsuz, hızlı ve etkileşimli bir deneyim sunmak
+        amacıyla modern ve birbiriyle tam entegre çalışan teknolojiler
+        kullanılmıştır. Kullanılan her bir teknolojinin sistemdeki rolü ve
+        işlevi aşağıda detaylı olarak açıklanmıştır:
+      </p>
+
+      <h4>2.1 HTML5 (HyperText Markup Language)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Web sayfalarının temel iskeletini oluşturmak;
+          formlar, tablolar, butonlar ve bağlantılar gibi öğeleri tanımlamak.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> Proje kapsamında toplam 14 sayfa
+          (index, catalog, book-detail, admin, login vb.) HTML5 standartlarına
+          uygun olarak yapılandırılmış ve içerik hiyerarşisi sağlanmıştır.
+        </li>
+      </ul>
+
+      <h4>2.2 CSS3 (Cascading Style Sheets)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Kullanıcı arayüzünü görsel olarak
+          şekillendirmek, renklendirmek ve tüm ekran boyutlarına (mobil, tablet,
+          masaüstü) uyumlu (Responsive) hale getirmek.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong>
+          <code>css/style.css</code> dosyası (1137 satır) projenin tüm görsel
+          kimliğini barındırır. Tasarımda sürdürülebilirliği sağlamak amacıyla
+          CSS Değişkenleri (CSS Variables) <code>:root</code> altında
+          tanımlanarak renk ve mesafe birliği sağlanmıştır:
+        </li>
+      </ul>
+      <pre>
+--deep-blue: #1a2a4a;
+--gold: #d4a853;
+--terracotta: #c2654b;
+</pre
+      >
+
+      <h4>2.3 JavaScript (Vanilla JS)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> İstemci tarafında (Browser-side) dinamik
+          etkileşimleri, sayfa manipülasyonlarını ve API ile veri alışverişini
+          yönetmek.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> Mimariyi modüler tutmak için iki
+          ana JS dosyası oluşturulmuştur:
+          <ul>
+            <li>
+              <code>JS/database.js</code> (332 satır): Backend ile köprü görevi
+              görerek API isteklerini yönetir; kullanıcı, kitap ve ödünç alma
+              mantığını kontrol eder.
+            </li>
+            <li>
+              <code>JS/app.js</code> (227 satır): Sayfalar arası ortak çalışan
+              dinamik navigasyon barı (Navbar), footer ve yukarı dön butonunun
+              (Back to Top) yönetimini üstlenir.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>2.4 PHP (Hypertext Preprocessor)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Sunucu tarafındaki (Server-side) iş mantığını
+          yönetmek, gelen HTTP isteklerini işlemek ve veri tabanı güvenliğini
+          sağlayarak operasyonları yürütmek.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> Sunucu kodları
+          <code>api/</code> dizini altında toplanmıştır:
+          <ul>
+            <li>
+              <code>api/db.php</code>: Veri tabanına PDO (PHP Data Objects) ile
+              güvenli bağlantı sağlar; <code>json_response()</code>,
+              <code>request_data()</code> ve <code>upload_file()</code> gibi
+              yardımcı fonksiyonları barındırır.
+            </li>
+            <li>
+              <code>api/index.php</code> (334 satır): API'nin ana giriş
+              kapısıdır (Endpoint). URL'deki <code>action</code> parametresine
+              göre istekleri yönlendirir (login, register, add_book, borrow,
+              return vb.).
+            </li>
+            <li>
+              <code>api/install.php</code>: Projenin kurulumunu kolaylaştırmak
+              için <code>database.sql</code> dosyasını otomatik olarak okuyup
+              veri tabanını sıfırdan inşa eder.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>2.5 MySQL & phpMyAdmin</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> İlişkisel veri tabanı yönetim sistemi (RDBMS)
+          olarak verileri yapılandırılmış tablolarda güvenli ve performanslı bir
+          şekilde depolamak.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> <code>library_db</code> veri
+          tabanı mimarisi, birbirine yabancı anahtarlarla (Foreign Keys) bağlı 4
+          ana tablodan oluşur:
+          <ul>
+            <li><code>users</code>: Kullanıcı hesapları ve yetkileri.</li>
+            <li>
+              <code>books</code>: Kitap bilgileri, stok ve mevcut kopya
+              sayıları.
+            </li>
+            <li>
+              <code>borrowed_books</code>: Ödünç alma ve iade takip kayıtları.
+            </li>
+            <li>
+              <code>contact_messages</code>: Kullanıcıların iletişim formu
+              üzerinden gönderdiği mesajlar.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>2.6 XAMPP Sunucu Paketi</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Yerel bilgisayarda Apache web sunucusu, PHP
+          derleyicisi ve MySQL veri tabanının bir arada çalışabileceği entegre
+          bir yerel geliştirme ortamı sağlamak.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> Projenin yerel sunucuda test
+          edilmesi ve çalıştırılması amacıyla XAMPP kontrol paneli aktif olarak
+          kullanılmış, proje <code>http://localhost/project-01/</code> yerel
+          adresi üzerinden yürütülmüştür.
+        </li>
+      </ul>
+
+      <h4>2.7 AJAX (Asynchronous JavaScript and XML)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Sayfa yenilenmesine gerek kalmadan sunucu ile
+          arka planda veri alışverişi yaparak kullanıcı deneyimini kesintisiz
+          hale getirmek.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong>
+          <code>database.js</code> içerisindeki
+          <code>apiRequest()</code> fonksiyonu,
+          <code>XMLHttpRequest</code> nesnesini kullanarak sunucuya arka planda
+          veri gönderir ve sunucudan gelen JSON yanıtlarını işleyerek arayüzü
+          anlık olarak günceller.
+        </li>
+      </ul>
+
+      <h4>2.8 Camtasia (Ekran Kaydı ve Video Montaj Programı)</h4>
+      <ul>
+        <li>
+          <strong>Rolü:</strong> Projenin çalışma mantığını, fonksiyonlarını ve
+          arayüz testlerini içeren tanıtım/sunum videosunun kaydedilmesi ve
+          düzenlenmesi.
+        </li>
+        <li>
+          <strong>Projedeki Kullanımı:</strong> Projenin dökümantasyon
+          aşamasında, sistemin tüm dinamik özelliklerini (kitap ekleme, üye
+          silme, ödünç alma) akıcı bir şekilde anlatmak, seslendirmek ve
+          kesme/düzenleme işlemlerini yaparak hocaya sunulacak nihai video
+          haline getirmek için kullanılmıştır.
+        </li>
+      </ul>
+
+      <hr />
+
+      <h3>3. Sistem Mimarisi (System Architecture)</h3>
+      <p>
+        Proje, istemci (Frontend) ve sunucu (Backend) katmanlarının birbirinden
+        tamamen ayrıldığı modern Client-Server (İstemci-Sunucu) mimari modelini
+        takip etmektedir:
+      </p>
+      <p>
+        1. Ön Yüz Katmanı (Frontend): Kullanıcının tarayıcısında çalışan ve
+        arayüzü oluşturan HTML5, CSS3 ve JavaScript kodlarıdır.
+      </p>
+      <p>
+        2. API Katmanı (Backend): Sunucuda çalışan, HTTP isteklerini karşılayan
+        ve iş mantığını yürüten PHP çekirdeğidir.
+      </p>
+      <p>
+        3. Veri Katmanı (Database): Verilerin tutarlılığını ve güvenliğini
+        sağlayan MySQL veri tabanıdır.
+      </p>
+      <p>
+        <strong>Çalışma Mantığı:</strong> Kullanıcı arayüzde bir işlem
+        gerçekleştirdiğinde (örneğin giriş yapma veya bir kitabı ödünç alma),
+        JavaScript devreye girerek
+        <code>api/index.php?action=...</code> adresine JSON veya FormData
+        yapısında bir HTTP isteği (Request) gönderir. PHP sunucusu isteği alır,
+        gerekli güvenlik ve doğrulama kontrollerini yaptıktan sonra veri tabanı
+        ile etkileşime geçer. İşlem sonucunu <code>success</code> (başarı
+        durumu), <code>message</code> (bilgilendirme mesajı) ve
+        <code>data</code> (varsa dönecek veriler) bileşenlerini içeren standart
+        bir JSON yanıtı (Response) olarak istemciye geri gönderir. Ön yüz, bu
+        yanıtı okuyarak sayfayı yenilemeden kullanıcıya sonucu yansıtır.
+      </p>
+
+      <hr />
+
+      <h3>4. Sayfa Yapısı ve Fonksiyonlar</h3>
+      <p>
+        Proje, farklı kullanıcı rollerine ve işlevlere hizmet eden toplam 14
+        HTML sayfasından oluşmaktadır. Sayfaların modüler dağılımı şu
+        şekildedir:
+      </p>
+
+      <h4>4.1 Genel Sayfalar (4 Sayfa)</h4>
+      <ul>
+        <li>
+          <strong>index.html (Ana Sayfa):</strong> Kütüphanedeki toplam kitap,
+          aktif üye ve anlık ödünç alınan kitap sayılarını dinamik sayaçlarla
+          gösteren, kullanıcıyı karşılayan vitrin sayfasıdır.
+        </li>
+        <li>
+          <strong>about.html (Hakkımızda):</strong> Kütüphanenin vizyonu,
+          misyonu, tarihi geçmişi ve kurumsal yapısı hakkında bilgilerin yer
+          aldığı statik içerik sayfasıdır.
+        </li>
+        <li>
+          <strong>contact.html (İletişim):</strong> Ziyaretçilerin yönetimle
+          iletişime geçebileceği, arka planda API'ye bağlı bir mesaj formu ile
+          kütüphane adres ve çalışma saatlerini içeren sayfadır.
+        </li>
+        <li>
+          <strong>catalog.html (Kitap Kataloğu):</strong> Kütüphanedeki tüm
+          kitapların grid yapısında listelendiği; başlık, yazar veya kategoriye
+          göre anlık arama yapılabilen dinamik arama arayüzüdür.
+        </li>
+      </ul>
+
+      <h4>4.2 Hesap Yönetim Sayfaları (4 Sayfa)</h4>
+      <ul>
+        <li>
+          <strong>login.html (Giriş Yap):</strong> Kullanıcı adı ve şifre
+          bilgilerinin alındığı, sunucu tabanlı kimlik doğrulamasının yapıldığı
+          güvenli giriş kapısıdır.
+        </li>
+        <li>
+          <strong>register.html (Kayıt Ol):</strong> Yeni kullanıcıların sisteme
+          dahil olmasını sağlayan, şifre eşleşme ve benzersiz e-posta
+          kontrolleri içeren kayıt formudur.
+        </li>
+        <li>
+          <strong>profile.html (Profilim):</strong> Giriş yapmış kullanıcının
+          kendi bilgilerini gördüğü; kullanıcı adı, şifre değişikliği
+          yapabildiği ve profil resmini güncelleyebildiği kişisel alanıdır.
+        </li>
+        <li>
+          <strong>my-books.html (Kitaplarım):</strong> Kullanıcının kütüphane
+          geçmişini, şu an elinde bulunan kitapları ve geçmişte iade ettiği tüm
+          eserleri listeleyen kişisel arşiv sayfasıdır.
+        </li>
+      </ul>
+
+      <h4>4.3 Kitap ve Panel Sayfaları (4 Sayfa)</h4>
+      <ul>
+        <li>
+          <strong>book-detail.html (Kitap Detayı):</strong> Seçilen kitabın
+          yazar, basım yılı, özet ve stok durumu gibi tüm detaylarını gösteren;
+          rol tabanlı olarak kullanıcılara "Ödünç Al", yöneticilere ise
+          "Düzenle/Sil" butonları sunan sayfadır.
+        </li>
+        <li>
+          <strong>edit-book.html (Kitap Düzenle):</strong> Yalnızca
+          yöneticilerin erişebildiği, mevcut bir kitabın bilgilerini ve kapak
+          görselini güncellemeye yarayan yönetim arayüzüdür.
+        </li>
+        <li>
+          <strong>kategori.html (Kategoriler):</strong> Kitapları türlerine göre
+          (Roman, Bilim Kurgu, Tarih vb.) gruplandırarak kullanıcıların
+          aradıkları türe hızlıca ulaşmasını sağlayan filtreleme sayfasıdır.
+        </li>
+        <li>
+          <strong>dashboard.html (Kullanıcı Paneli):</strong> Kullanıcının aktif
+          ödünç alma durumunu, kitapların teslim tarihlerini takip edebileceği
+          ve tek tıkla "İade Et" aksiyonu alabileceği özet yönetim ekranıdır.
+        </li>
+      </ul>
+
+      <h4>4.4 Yönetici Sayfaları (2 Sayfa)</h4>
+      <ul>
+        <li>
+          <strong>admin.html (Yönetim Paneli):</strong> Sistem yöneticisinin
+          (Admin) yeni kitap ekleyebildiği, kütüphanedeki tüm kullanıcıları
+          listeleyebildiği ve tüm aktif/geçmiş ödünç alma hareketlerini
+          izleyebildiği ana komuta merkezidir.
+        </li>
+        <li>
+          <strong>notifications.html (Bildirimler/Mesajlar):</strong> İletişim
+          formu üzerinden gelen tüm mesajların kronolojik olarak listelendiği,
+          yöneticinin mesajları okundu olarak işaretleyebildiği yönetim
+          ekranıdır.
+        </li>
+      </ul>
+
+      <hr />
+
+      <h3>5. Veri Tabanı Tasarımı (Database Design)</h3>
+      <p>
+        <code>library_db</code> adlı ilişkisel veri tabanı, veri tutarlılığını
+        sağlamak ve veri tekrarını önlemek amacıyla normalize edilmiştir.
+        Tablolar arasındaki ilişkiler yabancı anahtarlar (Foreign Keys)
+        yardımıyla kurulmuştur. Tabloların yapısal SQL kodları aşağıda
+        belirtilmiştir:
+      </p>
+
+      <h4>5.1 Kullanıcılar Tablosu (users)</h4>
+      <pre>
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) UNIQUE NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  full_name VARCHAR(255) DEFAULT '',
+  role ENUM('user', 'admin') DEFAULT 'user',
+  profile_image TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+</pre
+      >
+
+      <h4>5.2 Kitaplar Tablosu (books)</h4>
+      <pre>
+CREATE TABLE books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  author VARCHAR(255) NOT NULL,
+  category VARCHAR(120) DEFAULT 'Genel',
+  publish_year INT,
+  copies_available INT DEFAULT 1,
+  total_copies INT DEFAULT 1,
+  description TEXT,
+  cover_image TEXT
+);
+</pre
+      >
+
+      <h4>5.3 Ödünç Alma Tablosu (borrowed_books)</h4>
+      <pre>
+CREATE TABLE borrowed_books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  book_id INT NOT NULL,
+  borrow_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  due_date DATETIME,
+  return_date DATETIME,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+);
+</pre
+      >
+
+      <h4>5.4 İletişim Mesajları Tablosu (contact_messages)</h4>
+      <pre>
+CREATE TABLE contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  is_read TINYINT(1) DEFAULT 0
+);
+</pre
+      >
+
+      <hr />
+
+      <h3>6. Çekirdek Fonksiyonların Açıklaması</h3>
+
+      <h4>6.1 Kimlik Doğrulama Sistemi (Authentication)</h4>
+      <p>
+        Kullanıcı giriş işlemi, <code>api/index.php?action=login</code> adresine
+        güvenli bir POST isteği gönderilerek başlatılır. Sunucu tarafında PHP,
+        gelen kullanıcı adını veri tabanında sorgular ve şifreyi güvenlik
+        amacıyla özel bir hash fonksiyonu (<code>app_hash_password</code>)
+        kullanarak doğrular. Doğrulama başarılı ise kullanıcı verileri istemciye
+        gönderilir ve tarayıcının <code>localStorage</code> alanına kaydedilerek
+        oturumun kalıcı olması sağlanır.
+      </p>
+      <pre>
+function loginUser(username, password) {
+    const response = apiRequest('login', {
+        username: username,
+        password: password
+    });
+    if (response.success && response.user) {
+        storeCurrentUser(response.user);
+    }
+    return response;
+}
+</pre
+      >
+
+      <h4>6.2 Ödünç Alma ve İade Mantığı</h4>
+      <p>
+        Bir kitap ödünç alınmak istendiğinde sunucu şu kritik kontrolleri
+        gerçekleştirir:
+      </p>
+      <p>
+        1. Kitabın stokta mevcut kopyası var mı (<code
+          >copies_available > 0</code
+        >)?<br />
+        2. Kullanıcı maksimum ödünç alma sınırına (Maksimum 4 kitap) ulaşmış
+        mı?<br />
+        3. Kullanıcı aynı kitabı şu an elinde bulunduruyor mu?
+      </p>
+      <p>
+        Veri kaybını önlemek için MySQL <code>Transaction</code> yapısı
+        kullanılmıştır. İstek onaylandığında, <code>books</code> tablosundaki
+        <code>copies_available</code> değeri 1 azaltılır ve
+        <code>borrowed_books</code> tablosuna 14 günlük yasal iade süresi
+        hesaplanarak (<code>due_date</code>) yeni bir kayıt eklenir.
+      </p>
+      <pre>
+case 'borrow':
+    require_fields($data, ['user_id', 'book_id']);
+    $db->beginTransaction();
+    
+    $stmt = $db->prepare('SELECT * FROM books WHERE id = ? FOR UPDATE');
+    $stmt->execute([$bookId]);
+    
+    $stmt = $db->prepare(
+        'SELECT COUNT(*) FROM borrowed_books 
+         WHERE user_id = ? AND return_date IS NULL'
+    );
+    $stmt->execute([$userId]);
+    if ((int) $stmt->fetchColumn() >= 4) {
+        $db->rollBack();
+        json_response(['success' => false, 'message' => 'En fazla 4 kitap ödünç alabilirsiniz!']);
+    }
+</pre
+      >
+
+      <h4>6.3 Dosya ve Görsel Yükleme Sistemi (Image Upload)</h4>
+      <p>
+        Sistemde dinamik kapak resmi ve profil resmi yüklenebilmesi amacıyla PHP
+        tabanlı bir dosya yükleme mekanizması geliştirilmiştir. Yüklenen
+        dosyalar sunucu üzerinde <code>images/books/</code> ve
+        <code>images/profiles/</code> dizinlerine taşınır. Dosya isimlerinin
+        çakışmaması ve sistem güvenliği için <code>uniqid()</code> fonksiyonu
+        ile her dosyaya benzersiz isimler atanır. Veri tabanında sunucunun
+        fiziksel yolu yerine taşınabilirliği korumak adına yalnızca göreceli yol
+        (Relative Path) saklanır.
+      </p>
+      <pre>
+function upload_file(string $field, string $subdir = 'books'): string
+{
+    $file = $_FILES[$field];
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+    $filename = uniqid('img_', true) . '.' . $ext;
+    $destPath = __DIR__ . '/../images/' . $subdir . '/' . $filename;
+
+    move_uploaded_file($file['tmp_name'], $destPath);
+    return 'images/' . $subdir . '/' . $filename;
+}
+</pre
+      >
+
+      <hr />
+
+      <hr />
+
+      <h3>7. Kullanıcı Arayüzü ve Deneyim Tasarımı (UI/UX)</h3>
+      <p>
+        Kullanıcı arayüzü, geleneksel Endülüs estetiği ile modern minimalist web
+        standartlarını harmanlayan özgün bir tasarım diline sahiptir:
+      </p>
+      <ul>
+        <li>
+          <strong>Renk Paleti:</strong> Kurumsal ağırlık ve akademik derinlik
+          için derin safir mavi (<code>#1a2a4a</code>), bilgi ve başarıyı
+          vurgulamak için prestijli altın sarısı (<code>#d4a853</code>),
+          eylemleri belirginleştirmek için kiremit tonu (<code>#c2654b</code>)
+          ve gözü yormayan uzun okumalar için yumuşak krem
+          (<code>#f5f0e8</code>) arka plan rengi tercih edilmiştir.
+        </li>
+        <li>
+          <strong>Duyarlı Tasarım (Responsive Layout):</strong> CSS Grid ve
+          Flexbox teknolojileri esnek bir şekilde kullanılarak arayüzün akıllı
+          telefonlar, tabletler ve geniş ekranlı monitörlerde kusursuz görünmesi
+          sağlanmıştır.
+        </li>
+        <li>
+          <strong>Dinamik Navigasyon Barı:</strong> Sayfanın üst kısmına
+          sabitlenen (Sticky) menü, büyük ekranlarda tam liste halinde
+          görünürken mobil cihazlarda yer kaplamamak adına JavaScript kontrollü
+          bir "Hamburger Menü" yapısına dönüşmektedir.
+        </li>
+        <li>
+          <strong>Kitap Matrisi (Book Grid):</strong> Kitaplar, CSS'in
+          <code>auto-fill</code> özelliği kullanılarak ekran genişliğine göre
+          kendiliğinden hizalanan, kapak resmi, yazar bilgisi ve anlık
+          "Stokta/Ödünç Alındı" etiketlerini barındıran modern kart mimarisiyle
+          sunulmuştur.
+        </li>
+      </ul>
+
+      <hr />
+
+      <h3>8. Sonuç</h3>
+      <p>
+        Geliştirilen "Kütüphane Yönetim Sistemi" projesi, geleneksel kütüphane
+        süreçlerinin dijital ortama aktarılmasında esnek, hızlı ve güvenli bir
+        çözüm sunmuştur. Sunucu tarafında PHP'nin kararlı yapısı ve MySQL
+        ilişkisel veri tabanı gücü birleştirilmiş; ön yüzde ise saf JavaScript
+        (Vanilla JS), HTML ve CSS kullanılarak hafif ve performanslı bir mimari
+        elde edilmiştir. Sistem, bir kütüphanenin ihtiyaç duyacağı temel ve
+        ileri düzey senaryoları başarıyla simüle etmektedir. Güvenlik tarafında
+        ise şifreleme algoritmaları.
+      </p>
+
+      <hr />
+    </div>
+  </body>
+</html>

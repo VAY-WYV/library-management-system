@@ -111,7 +111,6 @@
                 const reader = new FileReader();
                 reader.onload = function(ev) {
                     document.getElementById('coverPreview').innerHTML = '<img src="' + ev.target.result + '" alt="Kapak" style="max-height:140px;width:auto;border-radius:var(--radius-md);border:1px solid var(--color-border);box-shadow:0 2px 8px rgba(0,0,0,0.08)">';
-                    document.getElementById('editCoverData').value = ev.target.result;
                 };
                 reader.readAsDataURL(file);
             });
@@ -128,6 +127,8 @@
                     return;
                 }
 
+                const coverFile = document.getElementById('editCoverFile').files[0] || document.getElementById('editCoverData').value || null;
+
                 const result = updateBook(
                     book.id,
                     title,
@@ -135,7 +136,7 @@
                     document.getElementById('editCategory').value.trim(),
                     document.getElementById('editYear').value,
                     document.getElementById('editDesc').value.trim(),
-                    document.getElementById('editCoverData').value
+                    coverFile
                 );
 
                 const msg = document.getElementById('editMessage');

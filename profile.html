@@ -63,7 +63,7 @@
                                     <span class="file-name" id="profileImageText">Dosya seçilmedi</span>
                                     <input type="file" id="profileImageFile" accept="image/*" style="display:none">
                                 </div>
-                                <input type="hidden" id="profileImageData" value="${profileImage.replace(/"/g, '&quot;')}">
+                                <img src="" alt="Önizleme" id="profilePreview" style="display:none;max-height:100px;border-radius:50%;margin-top:8px;">
                             </div>
 
                             <button class="btn btn-primary btn-block" onclick="saveProfileImage()">💾 Kaydet</button>
@@ -136,7 +136,10 @@
                 document.getElementById('profileImageText').textContent = file.name;
                 const reader = new FileReader();
                 reader.onload = function(ev) {
-                    document.getElementById('profileImageData').value = ev.target.result;
+                    document.getElementById('profilePreview').src = ev.target.result;
+                    document.getElementById('profilePreview').style.display = 'block';
+                    var placeholder = document.getElementById('profilePicPlaceholder');
+                    if (placeholder) placeholder.style.display = 'none';
                 };
                 reader.readAsDataURL(file);
             });
@@ -168,29 +171,21 @@
 
         function saveProfileImage() {
             var btn = event ? event.target : document.querySelector('#profileContent button');
+            var fileInput = document.getElementById('profileImageFile');
+            var file = fileInput.files[0] || null;
+
             btn.disabled = true;
             btn.textContent = 'Kaydediliyor...';
             document.getElementById('imageMessage').style.display = 'none';
-            var val = document.getElementById('profileImageData').value;
+
             onDBReady(function() {
-                var r = updateProfileImage(user.id, val);
+                var r = updateProfileImage(user.id, file);
                 var msg = document.getElementById('imageMessage');
                 msg.textContent = r.message;
                 msg.className = 'alert alert-' + (r.success ? 'success' : 'error');
                 msg.style.display = 'block';
                 btn.disabled = false;
                 btn.textContent = 'Kaydet';
-                if (r.success) {
-                    var pic = document.getElementById('profilePic');
-                    var placeholder = document.getElementById('profilePicPlaceholder');
-                    if (!val) {
-                        if (pic) { pic.style.display = 'none'; pic.src = ''; }
-                        if (placeholder) placeholder.style.display = 'flex';
-                    } else {
-                        if (pic) { pic.src = val; pic.style.display = 'block'; }
-                        if (placeholder) placeholder.style.display = 'none';
-                    }
-                }
             });
         }
     </script>

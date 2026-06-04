@@ -76,8 +76,7 @@
                             <span class="file-name" id="bookCoverText">Dosya seçilmedi</span>
                             <input type="file" id="bookCoverFile" accept="image/*" style="display:none">
                         </div>
-                        <input type="hidden" id="bookCoverData" value="">
-                    </div>
+                        </div>
                     <div class="form-group">
                         <label for="bookDesc">Açıklama</label>
                         <textarea id="bookDesc" rows="3"></textarea>
@@ -174,11 +173,6 @@
             const file = e.target.files[0];
             if (!file) return;
             document.getElementById('bookCoverText').textContent = file.name;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                document.getElementById('bookCoverData').value = ev.target.result;
-            };
-            reader.readAsDataURL(file);
         });
 
         // Admin kitap ekleme
@@ -190,15 +184,14 @@
             const year = parseInt(document.getElementById('bookYear').value) || 2024;
             const copies = parseInt(document.getElementById('bookCopies').value) || 1;
             const desc = document.getElementById('bookDesc').value;
-            const coverData = document.getElementById('bookCoverData').value;
+            const coverFile = document.getElementById('bookCoverFile').files[0] || null;
 
-            // addBook() database.js'de: INSERT INTO books
             onDBReady(function() {
-                const result = addBook(title, author, category, year, copies, desc, coverData);
+                const result = addBook(title, author, category, year, copies, desc, coverFile);
                 if (result.success) {
                     showMessage('addBookMessage', result.message, 'success');
                     document.getElementById('addBookForm').reset();
-                    // İstatistikleri güncelle
+                    document.getElementById('bookCoverText').textContent = 'Dosya seçilmedi';
                     document.getElementById('statBooks').textContent = getBookCount();
                 } else {
                     showMessage('addBookMessage', result.message, 'error');

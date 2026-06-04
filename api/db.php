@@ -65,3 +65,32 @@ function require_fields(array $data, array $fields): void
     }
 }
 
+function upload_file(string $field, string $subdir = 'books'): string
+{
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] !== UPLOAD_ERR_OK) {
+        return '';
+    }
+
+    $file = $_FILES[$field];
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+    if (!in_array($ext, $allowed)) {
+        json_response(['success' => false, 'message' => 'Geçersiz dosya türü: ' . $ext], 400);
+    }
+
+    $uploadDir = __DIR__ . '/../images/' . $subdir . '/';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    $filename = uniqid('img_', true) . '.' . $ext;
+    $destPath = $uploadDir . $filename;
+
+    if (!move_uploaded_file($file['tmp_name'], $destPath)) {
+        json_response(['success' => false, 'message' => 'Dosya yüklenemedi.'], 500);
+    }
+
+    return 'images/' . $subdir . '/' . $filename;
+}
+

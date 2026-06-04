@@ -53,6 +53,27 @@ function apiRequest(action, data, params) {
     }
 }
 
+function apiUpload(action, formData) {
+    const xhr = new XMLHttpRequest();
+    const query = buildQuery({ action: action });
+
+    try {
+        xhr.open('POST', API_URL + '?' + query, false);
+        xhr.send(formData);
+
+        const response = JSON.parse(xhr.responseText || '{}');
+        if (xhr.status >= 400 && !response.message) {
+            response.message = 'Sunucu hatası: HTTP ' + xhr.status;
+        }
+        return response;
+    } catch (error) {
+        return {
+            success: false,
+            message: 'API bağlantısı kurulamadı. (' + error.message + ')'
+        };
+    }
+}
+
 function apiData(action, params) {
     const response = apiRequest(action, null, params);
     return response.success ? response.data : null;
@@ -153,11 +174,19 @@ function updatePassword(userId, oldPassword, newPassword) {
     });
 }
 
-function updateProfileImage(userId, imageUrl) {
-    const response = apiRequest('update_profile_image', {
-        id: userId,
-        profile_image: imageUrl
-    });
+function updateProfileImage(userId, imageFile) {
+    let response;
+    if (imageFile instanceof File) {
+        const fd = new FormData();
+        fd.append('id', String(userId));
+        fd.append('profile_image', imageFile, imageFile.name);
+        response = apiUpload('update_profile_image', fd);
+    } else {
+        response = apiRequest('update_profile_image', {
+            id: userId,
+            profile_image: imageFile
+        });
+    }
     if (response.success) refreshStoredUser(userId);
     return response;
 }
@@ -170,7 +199,18 @@ function getBook(id) {
     return apiData('books', { id: id }) || null;
 }
 
-function addBook(title, author, category, year, copies, description, coverImage) {
+function addBook(title, author, category, year, copies, description, coverFile) {
+    if (coverFile instanceof File) {
+        const fd = new FormData();
+        fd.append('title', title);
+        fd.append('author', author);
+        fd.append('category', category || 'Genel');
+        fd.append('publish_year', String(year || ''));
+        fd.append('copies', String(copies || 1));
+        fd.append('description', description || '');
+        if (coverFile.size > 0) fd.append('cover_image', coverFile);
+        return apiUpload('add_book', fd);
+    }
     return apiRequest('add_book', {
         title: title,
         author: author,
@@ -178,11 +218,22 @@ function addBook(title, author, category, year, copies, description, coverImage)
         publish_year: year,
         copies: copies,
         description: description,
-        cover_image: coverImage
+        cover_image: coverFile
     });
 }
 
-function updateBook(id, title, author, category, year, description, coverImage) {
+function updateBook(id, title, author, category, year, description, coverFile) {
+    if (coverFile instanceof File) {
+        const fd = new FormData();
+        fd.append('id', String(id));
+        fd.append('title', title);
+        fd.append('author', author);
+        fd.append('category', category || 'Genel');
+        fd.append('publish_year', String(year || ''));
+        fd.append('description', description || '');
+        if (coverFile.size > 0) fd.append('cover_image', coverFile);
+        return apiUpload('update_book', fd);
+    }
     return apiRequest('update_book', {
         id: id,
         title: title,
@@ -190,7 +241,7 @@ function updateBook(id, title, author, category, year, description, coverImage) 
         category: category,
         publish_year: year,
         description: description,
-        cover_image: coverImage
+        cover_image: coverFile
     });
 }
 
